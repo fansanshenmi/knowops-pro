@@ -1,0 +1,334 @@
+{
+  "version": "synthetic-v2-42",
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "请求一直在等数据库连接，连接池已满怎么处理？",
+      "relevant_sources": [
+        "S01"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q02",
+      "query": "连接借出去没有归还会出现什么现象？",
+      "relevant_sources": [
+        "S01"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q03",
+      "query": "为什么增加连接数后不久又耗尽？",
+      "relevant_sources": [
+        "S01"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q04",
+      "query": "长事务会怎样占用连接池？",
+      "relevant_sources": [
+        "S01",
+        "D04"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q05",
+      "query": "怎么验证连接泄漏已经修复？",
+      "relevant_sources": [
+        "S01"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q06",
+      "query": "连接池活跃数到上限且空闲数下降，先查什么？",
+      "relevant_sources": [
+        "S01"
+      ],
+      "category": "S01"
+    },
+    {
+      "id": "Q07",
+      "query": "订单已写入数据库，页面却读到旧缓存，如何排查？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q08",
+      "query": "数据库提交成功后应该什么时候删除缓存？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q09",
+      "query": "并发回填为什么会让旧值覆盖新值？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q10",
+      "query": "缓存删除失败需要怎样补偿？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q11",
+      "query": "只延长TTL能解决缓存与数据库不一致吗？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q12",
+      "query": "怎样验证缓存更新策略修复有效？",
+      "relevant_sources": [
+        "S02"
+      ],
+      "category": "S02"
+    },
+    {
+      "id": "Q13",
+      "query": "服务进程还在，但readiness一直失败要检查什么？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q14",
+      "query": "探针路径写错会造成什么结果？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q15",
+      "query": "liveness与readiness有什么区别？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q16",
+      "query": "启动较慢的服务健康探针应该如何配置宽限期？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q17",
+      "query": "健康接口端口填错时怎么定位？",
+      "relevant_sources": [
+        "S03",
+        "D07"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q18",
+      "query": "健康检查恢复后应看到什么HTTP响应？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "S03"
+    },
+    {
+      "id": "Q19",
+      "query": "数据库提示账号认证失败时先查什么？",
+      "relevant_sources": [
+        "D01"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q20",
+      "query": "服务名在容器里解析失败要检查哪里？",
+      "relevant_sources": [
+        "D02"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q21",
+      "query": "Redis连接被拒绝是否意味着缓存数据不一致？",
+      "relevant_sources": [
+        "D03"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q22",
+      "query": "如何排查SQL执行计划和锁等待？",
+      "relevant_sources": [
+        "D04"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q23",
+      "query": "连接正常归还但流量增加导致等待，如何配置连接池？",
+      "relevant_sources": [
+        "D05"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q24",
+      "query": "CPU打满后健康探针超时，应该怎么排查？",
+      "relevant_sources": [
+        "D06"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q25",
+      "query": "应用在运行但探针连错端口怎么办？",
+      "relevant_sources": [
+        "D07"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q26",
+      "query": "查询不存在的键把数据库压垮了，这是哪种缓存问题？",
+      "relevant_sources": [
+        "D08"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q27",
+      "query": "大量缓存键在同一时刻失效怎么办？",
+      "relevant_sources": [
+        "D09"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q28",
+      "query": "应用返回HTTP500可以直接认定数据库出错吗？",
+      "relevant_sources": [
+        "D10"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q29",
+      "query": "上游连接超时与读取超时应该怎样区分？",
+      "relevant_sources": [
+        "D11"
+      ],
+      "category": "distractor"
+    },
+    {
+      "id": "Q30",
+      "query": "流量暴涨时连接池没有泄漏却容量不足，应该怎么调？",
+      "relevant_sources": [
+        "D05",
+        "S01"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q31",
+      "query": "SQL执行缓慢与连接泄漏怎么区分？",
+      "relevant_sources": [
+        "S01",
+        "D04"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q32",
+      "query": "旧缓存与缓存穿透是同一个问题吗？",
+      "relevant_sources": [
+        "S02",
+        "D08"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q33",
+      "query": "readiness失败是否一定要重启进程？",
+      "relevant_sources": [
+        "S03"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q34",
+      "query": "缓存同时过期和缓存删除失败的处置有什么差别？",
+      "relevant_sources": [
+        "D09",
+        "S02"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q35",
+      "query": "解析不到服务名和探针端口错误怎样区分？",
+      "relevant_sources": [
+        "D02",
+        "D07"
+      ],
+      "category": "confusable"
+    },
+    {
+      "id": "Q36",
+      "query": "明天北京天气怎么样？",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q37",
+      "query": "请推荐一款适合游戏的显卡。",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q38",
+      "query": "如何办理护照？",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q39",
+      "query": "帮我写一首春天的诗。",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q40",
+      "query": "服务出问题了，但是没有任何日志指标，唯一根因是什么？",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q41",
+      "query": "合成企业上周部署的数据库密码是什么？",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    },
+    {
+      "id": "Q42",
+      "query": "这次合成故障具体损失了多少钱？",
+      "relevant_sources": [],
+      "category": "no_evidence"
+    }
+  ]
+}

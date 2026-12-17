@@ -1,0 +1,72 @@
+[
+  {
+    "source": "S01",
+    "filename": "S01.txt",
+    "title": "连接池耗尽"
+  },
+  {
+    "source": "S02",
+    "filename": "S02.md",
+    "title": "缓存不一致"
+  },
+  {
+    "source": "S03",
+    "filename": "S03.pdf",
+    "title": "健康检查失败"
+  },
+  {
+    "source": "D01",
+    "filename": "D01.txt",
+    "title": "数据库认证失败"
+  },
+  {
+    "source": "D02",
+    "filename": "D02.txt",
+    "title": "服务名解析失败"
+  },
+  {
+    "source": "D03",
+    "filename": "D03.txt",
+    "title": "Redis连接被拒绝"
+  },
+  {
+    "source": "D04",
+    "filename": "D04.txt",
+    "title": "慢SQL与锁等待"
+  },
+  {
+    "source": "D05",
+    "filename": "D05.txt",
+    "title": "连接池容量不足"
+  },
+  {
+    "source": "D06",
+    "filename": "D06.txt",
+    "title": "CPU饱和导致探针超时"
+  },
+  {
+    "source": "D07",
+    "filename": "D07.txt",
+    "title": "探针目标端口错误"
+  },
+  {
+    "source": "D08",
+    "filename": "D08.txt",
+    "title": "缓存穿透"
+  },
+  {
+    "source": "D09",
+    "filename": "D09.txt",
+    "title": "缓存雪崩"
+  },
+  {
+    "source": "D10",
+    "filename": "D10.txt",
+    "title": "应用HTTP500异常"
+  },
+  {
+    "source": "D11",
+    "filename": "D11.txt",
+    "title": "上游请求超时"
+  }
+]

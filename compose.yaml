@@ -1,0 +1,170 @@
+services:
+  frontend:
+    profiles: ["web"]
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-knowops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-knowops}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment: &backend_environment
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-knowops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-knowops}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      KNOWLEDGE_DISPATCH_ENABLED: ${KNOWLEDGE_DISPATCH_ENABLED:-true}
+      DIAGNOSTIC_DISPATCH_ENABLED: ${DIAGNOSTIC_DISPATCH_ENABLED:-false}
+      DIAGNOSTIC_QUEUE: ${DIAGNOSTIC_QUEUE:-diagnostics}
+      KNOWLEDGE_QUEUE: ${KNOWLEDGE_QUEUE:-knowledge}
+      OPERATION_APPROVAL_HOURS: ${OPERATION_APPROVAL_HOURS:-24}
+      AGENT_CHECKPOINT_SCHEMA: ${AGENT_CHECKPOINT_SCHEMA:-agent_runtime}
+      KNOWLEDGE_EMBEDDING_BACKEND: ${KNOWLEDGE_EMBEDDING_BACKEND:-disabled}
+      KNOWLEDGE_STORAGE_PATH: /app/knowledge_files
+      KNOWLEDGE_MAX_FILE_BYTES: ${KNOWLEDGE_MAX_FILE_BYTES:-5242880}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      JWT_ISSUER: ${JWT_ISSUER:-knowops-pro}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-knowops-pro-api}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+    command: ["alembic", "-c", "backend/alembic.ini", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment: &embedding_environment
+      <<: *backend_environment
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      DIAGNOSTIC_LLM_BACKEND: ${DIAGNOSTIC_LLM_BACKEND:-disabled}
+      DIAGNOSTIC_API_KEY: ${DIAGNOSTIC_API_KEY:-}
+      DIAGNOSTIC_BASE_URL: ${DIAGNOSTIC_BASE_URL:-}
+      DIAGNOSTIC_MODEL: ${DIAGNOSTIC_MODEL:-qwen-plus}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-v4}
+      EMBEDDING_DIMENSION: "1024"
+      KNOWLEDGE_EMBEDDING_BACKEND: ${KNOWLEDGE_EMBEDDING_BACKEND:-api}
+    volumes:
+      - knowledge_files:/app/knowledge_files
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=10)"
+      interval: 10s
+      timeout: 12s
+      retries: 3
+      start_period: 10s
+    init: true
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    environment:
+      <<: *backend_environment
+      TEST_BROKER_URL: redis://redis:6379/0
+      KNOWLEDGE_DISPATCH_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    init: true
+
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment:
+      <<: *backend_environment
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      DEMO_OPERATOR_PASSWORD: ${DEMO_OPERATOR_PASSWORD:-}
+      DEMO_REVIEWER_PASSWORD: ${DEMO_REVIEWER_PASSWORD:-}
+    command: ["python", "scripts/seed_demo_users.py", "--environment", "development", "--database", "knowops"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment: *embedding_environment
+    volumes:
+      - knowledge_files:/app/knowledge_files
+      - embedding_cache:/app/embedding_cache
+    command: ["celery", "--workdir", "backend", "-A", "app.tasks.celery_app:celery_app", "worker", "--loglevel=WARNING", "--concurrency=1", "--max-tasks-per-child=20", "-Q", "${KNOWLEDGE_QUEUE:-knowledge},${DIAGNOSTIC_QUEUE:-diagnostics}"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    init: true
+
+  beat:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    environment: *backend_environment
+    command: ["celery", "--workdir", "backend", "-A", "app.tasks.celery_app:celery_app", "beat", "--loglevel=WARNING", "--schedule=/tmp/knowops-beat"]
+    depends_on:
+      redis:
+        condition: service_healthy
+    init: true
+
+volumes:
+  postgres_data:
+
+  knowledge_files:
+  embedding_cache:

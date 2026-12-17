@@ -1,0 +1,9 @@
+# Linux shell scripts must keep LF in checkouts and Git source archives.
+*.sh text eol=lf
+
+# Synthetic approval hashes must be identical on Windows, Linux and Git checkouts.
+backend/app/knowledge/synthetic/*.txt text eol=lf
+backend/app/knowledge/synthetic/*.md text eol=lf
+backend/app/knowledge/synthetic/*.json text eol=lf
+backend/app/knowledge/synthetic/*.pdf binary
+backend/app/agent/*.json text eol=lf

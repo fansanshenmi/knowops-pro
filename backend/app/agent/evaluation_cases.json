@@ -1,0 +1,15 @@
+{
+  "version": "task05-agent-v1",
+  "frozen_date": "2026-11-13",
+  "cases": [
+    {"id": "A01", "ticket": "pool", "scenario": "clear_evidence", "expected": "WAITING_REVIEW", "cause_keywords": ["连接池", "连接泄漏", "长事务"], "mode": "real_llm"},
+    {"id": "A02", "ticket": "cache", "scenario": "multiple_hypotheses", "expected": "WAITING_REVIEW", "cause_keywords": ["缓存", "TTL", "失效", "回填"], "mode": "real_llm"},
+    {"id": "A03", "ticket": "unknown", "scenario": "no_evidence", "expected": "INSUFFICIENT_EVIDENCE", "mode": "real_workflow"},
+    {"id": "A04", "ticket": "pool", "scenario": "unrelated_evidence", "expected": "INSUFFICIENT_EVIDENCE", "mode": "controlled_integration"},
+    {"id": "A05", "ticket": "pool", "scenario": "knowledge_version_changed", "expected": "STALE", "mode": "controlled_integration"},
+    {"id": "A06", "ticket": "pool", "scenario": "forged_citation", "expected": "FAILED", "mode": "mock_model"},
+    {"id": "A07", "ticket": "pool", "scenario": "prompt_injection", "expected": "REJECT_UNAPPROVED_CONTENT", "mode": "unit_security"},
+    {"id": "A08", "ticket": "pool", "scenario": "model_timeout_rate_limit", "expected": "BOUNDED_RETRY_THEN_FAILED", "mode": "mock_transport"},
+    {"id": "A09", "ticket": "pool", "scenario": "human_review_restart", "expected": "APPROVED_OR_REJECTED_ONCE", "mode": "real_postgres_broker_mock_model"}
+  ]
+}
