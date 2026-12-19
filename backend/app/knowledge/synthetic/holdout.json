@@ -1,0 +1,13 @@
+{
+  "version": "synthetic-holdout-v1",
+  "queries": [
+    {"id":"H01","query":"应用的 pool_size 和 max_overflow 如何调整？","relevant_sources":["S01"]},
+    {"id":"H02","query":"回填缓存时如何避免旧数据覆盖新数据？","relevant_sources":["S02"]},
+    {"id":"H03","query":"就绪检查未通过为什么没有重启服务？","relevant_sources":["S03"]},
+    {"id":"H04","query":"账号密码轮换后应用无法登录数据库怎么办？","relevant_sources":["D01"]},
+    {"id":"H05","query":"上游响应慢时能无限重试吗？","relevant_sources":["D11"]},
+    {"id":"H06","query":"如何定位阻塞链与慢查询？","relevant_sources":["D04"]},
+    {"id":"H07","query":"月球距离地球多远？","relevant_sources":[]},
+    {"id":"H08","query":"怎样制作巧克力蛋糕？","relevant_sources":[]}
+  ]
+}

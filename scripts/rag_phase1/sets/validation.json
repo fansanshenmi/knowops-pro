@@ -1,0 +1,775 @@
+[
+  {
+    "id": "validation-001",
+    "query": "告警片段「ExecutorLostFailure」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R163"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-002",
+    "query": "How should I investigate container killed at memory limit in Docker?",
+    "relevant_sources": [
+      "R065"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-003",
+    "query": "RabbitMQ：同名队列更改持久属性为何失败？",
+    "relevant_sources": [
+      "R139"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-004",
+    "query": "How should I investigate fork resource temporarily unavailable in Linux?",
+    "relevant_sources": [
+      "R016"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-005",
+    "query": "How should I investigate delayed fsync in Redis?",
+    "relevant_sources": [
+      "R056"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-006",
+    "query": "PostgreSQL：提示事务ID将耗尽应该看哪里？",
+    "relevant_sources": [
+      "R043"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-007",
+    "query": "MySQL：排行榜查询为什么产生大量外部归并？",
+    "relevant_sources": [
+      "R027"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-008",
+    "query": "Redis：拉取一个用户列表让其他命令也变慢？",
+    "relevant_sources": [
+      "R053"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-009",
+    "query": "How should I investigate executor queue saturated in JVM?",
+    "relevant_sources": [
+      "R111"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-010",
+    "query": "RabbitMQ：磁盘没满为什么拒绝生产？",
+    "relevant_sources": [
+      "R137"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-011",
+    "query": "How should I investigate channel limit reached in RabbitMQ?",
+    "relevant_sources": [
+      "R138"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-012",
+    "query": "告警片段「MEMORY USAGE」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R053"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-013",
+    "query": "Prometheus：把订单号放标签为什么内存爆了？",
+    "relevant_sources": [
+      "R184"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-014",
+    "query": "Docker：退出码137怎么确认是不是超额？",
+    "relevant_sources": [
+      "R065"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-015",
+    "query": "How should I investigate user block quota reached in Linux?",
+    "relevant_sources": [
+      "R020"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-016",
+    "query": "MySQL：没有行锁为什么加列一直排队？",
+    "relevant_sources": [
+      "R030"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-017",
+    "query": "PostgreSQL：订阅端断线为什么撑满主库磁盘？",
+    "relevant_sources": [
+      "R038"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-018",
+    "query": "Nginx：后端接到请求了为何网关等不到响应头？",
+    "relevant_sources": [
+      "R096"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-019",
+    "query": "Spark：collect为何收不回来全部结果？",
+    "relevant_sources": [
+      "R164"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-020",
+    "query": "请列出下次公司培训的数据库课程讲师名单。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-021",
+    "query": "MySQL：为什么只取主键比取整行快得多？",
+    "relevant_sources": [
+      "R026"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-022",
+    "query": "Linux：同一分区只有我的账号保存失败？",
+    "relevant_sources": [
+      "R020"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-023",
+    "query": "MySQL：没有大量写入为什么旧版本迟迟不回收？",
+    "relevant_sources": [
+      "R036"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-024",
+    "query": "How are software patents filed?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-025",
+    "query": "怎样设置会议软件的虚拟背景？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-026",
+    "query": "Kubernetes 出现节点维护时无法驱逐副本，另有Kubernetes提示 CreateContainerConfigError，分别查什么？",
+    "relevant_sources": [
+      "R094",
+      "R087"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-027",
+    "query": "JVM：线程转储里两把锁相互等待？",
+    "relevant_sources": [
+      "R110"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-028",
+    "query": "Kubernetes：应用还没启动就说缺少引用项？",
+    "relevant_sources": [
+      "R087"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-029",
+    "query": "Linux 出现写延迟攀升伴随队列变长，另有Linux提示 error while loading shared libraries，分别查什么？",
+    "relevant_sources": [
+      "R017",
+      "R014"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-030",
+    "query": "告警片段「ListenOverflows」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R015"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-031",
+    "query": "告警片段「NoSuchMethodError」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R116"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-032",
+    "query": "JVM：垃圾收集后可用空间仍持续减少？",
+    "relevant_sources": [
+      "R103"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-033",
+    "query": "Elasticsearch 出现集群呈黄色且主分片可用，另有Hadoop提示 FilesTotal，分别查什么？",
+    "relevant_sources": [
+      "R172",
+      "R155"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-034",
+    "query": "JVM：为什么编译时存在的方法运行时消失？",
+    "relevant_sources": [
+      "R116"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-035",
+    "query": "Linux：为什么守护程序尝试几次就放弃了？",
+    "relevant_sources": [
+      "R011"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-036",
+    "query": "How should I investigate secondary index lookup overhead in MySQL?",
+    "relevant_sources": [
+      "R026"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-037",
+    "query": "Hadoop：集群刚启动为什么拒绝写入？",
+    "relevant_sources": [
+      "R152"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-038",
+    "query": "值班排班表里周日夜班归谁？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-039",
+    "query": "Linux 出现升级后程序启动找不到依赖，另有Linux提示 df -i，分别查什么？",
+    "relevant_sources": [
+      "R014",
+      "R001"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-040",
+    "query": "Redis：追加文件同步太慢从哪里看？",
+    "relevant_sources": [
+      "R056"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-041",
+    "query": "这个月故障复盘的会议纪要在哪？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-042",
+    "query": "Redis：扩容期间请求被临时指向另一个节点？",
+    "relevant_sources": [
+      "R057"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-043",
+    "query": "Docker：进容器访问成功从宿主访问失败？",
+    "relevant_sources": [
+      "R074"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-044",
+    "query": "How should I investigate missing intermediate certificate in TLS?",
+    "relevant_sources": [
+      "R130"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-045",
+    "query": "PostgreSQL 出现归档目录之外的预写日志激增，另有PostgreSQL提示 conflict with recovery，分别查什么？",
+    "relevant_sources": [
+      "R038",
+      "R045"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-046",
+    "query": "Spark 出现汇总分区数据到驱动端失败，另有Spark提示 ExecutorLostFailure，分别查什么？",
+    "relevant_sources": [
+      "R164",
+      "R163"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-047",
+    "query": "Spark：计算节点突然不见了为什么重算？",
+    "relevant_sources": [
+      "R163"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-048",
+    "query": "我们线上最慢的SQL完整文本是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-049",
+    "query": "How should I investigate DDL blocked by open transaction in MySQL?",
+    "relevant_sources": [
+      "R030"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-050",
+    "query": "Linux 出现磁盘有空间仍建不了文件，另有Linux提示 NET_RX，分别查什么？",
+    "relevant_sources": [
+      "R001",
+      "R018"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-051",
+    "query": "现在有几个用户正在打开管理控制台？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-052",
+    "query": "Linux 出现单核忙于处理网卡事件，另有Linux提示 Disk quota exceeded，分别查什么？",
+    "relevant_sources": [
+      "R018",
+      "R020"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-053",
+    "query": "Hadoop：文件还能读为什么报告冗余不足？",
+    "relevant_sources": [
+      "R153"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-054",
+    "query": "TLS：同一证书为什么换域名就报错？",
+    "relevant_sources": [
+      "R129"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-055",
+    "query": "TLS：浏览器可以访问而新容器不信任证书？",
+    "relevant_sources": [
+      "R130"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-056",
+    "query": "Docker 出现端口映射正常却无法访问进程，另有Docker提示 OOMKilled，分别查什么？",
+    "relevant_sources": [
+      "R074",
+      "R065"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-057",
+    "query": "告警片段「namei -l」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R013"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-058",
+    "query": "MySQL：访问热门表怎么也在频繁读盘？",
+    "relevant_sources": [
+      "R029"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-059",
+    "query": "How should I investigate monitor deadlock in JVM?",
+    "relevant_sources": [
+      "R110"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-060",
+    "query": "运维人员的差旅费报销流程是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-061",
+    "query": "PostgreSQL 出现只读副本上的长查询被中断，另有PostgreSQL提示 age(datfrozenxid)，分别查什么？",
+    "relevant_sources": [
+      "R045",
+      "R043"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-062",
+    "query": "JVM：后台任务提交时报拒绝？",
+    "relevant_sources": [
+      "R111"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-063",
+    "query": "明天飞上海的航班几点起飞？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-064",
+    "query": "告警片段「Task not serializable」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R167"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-065",
+    "query": "Linux：文件权限644还是提示拒绝访问？",
+    "relevant_sources": [
+      "R013"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-066",
+    "query": "How do I calculate a compound interest rate?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-067",
+    "query": "Hadoop：数据量不大为什么元数据占满内存？",
+    "relevant_sources": [
+      "R155"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-068",
+    "query": "Linux：剩几十GB为何写个空文件都失败？",
+    "relevant_sources": [
+      "R001"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-069",
+    "query": "MySQL 出现历史版本链持续增长，另有MySQL提示 Waiting for table metadata lock，分别查什么？",
+    "relevant_sources": [
+      "R036",
+      "R030"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-070",
+    "query": "Spark：本地跑得通集群说对象不能传输？",
+    "relevant_sources": [
+      "R167"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-071",
+    "query": "Linux：二进制在开发机能跑换机器就报so缺失？",
+    "relevant_sources": [
+      "R014"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-072",
+    "query": "Kubernetes 出现创建容器配置阶段失败，另有Kubernetes提示 Multi-Attach error，分别查什么？",
+    "relevant_sources": [
+      "R087",
+      "R084"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-073",
+    "query": "What is the warranty period for our storage appliance?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-074",
+    "query": "Kubernetes：维护排空卡在最后一个实例？",
+    "relevant_sources": [
+      "R094"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-075",
+    "query": "如何给工单界面制作一套新的图标？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-076",
+    "query": "上个季度最忙的数据库管理员是谁？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-077",
+    "query": "JVM 出现运行一段时间后编译被禁用，另有JVM提示 Found one Java-level deadlock，分别查什么？",
+    "relevant_sources": [
+      "R113",
+      "R110"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "validation-078",
+    "query": "今天新发布的镜像版本号是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-079",
+    "query": "当前订单数据库的表数量是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-080",
+    "query": "JVM：越跑越慢提示编译器停用了？",
+    "relevant_sources": [
+      "R113"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-081",
+    "query": "RabbitMQ：连接不多却建不了新信道？",
+    "relevant_sources": [
+      "R138"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-082",
+    "query": "How should I investigate slot migration redirect in Redis?",
+    "relevant_sources": [
+      "R057"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-083",
+    "query": "PostgreSQL：备库查询怎么一边读一边被取消？",
+    "relevant_sources": [
+      "R045"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-084",
+    "query": "Elasticsearch：只有一台机器集群为什么一直黄？",
+    "relevant_sources": [
+      "R172"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-085",
+    "query": "Hadoop：一台机器的存储容量突然消失？",
+    "relevant_sources": [
+      "R154"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-086",
+    "query": "Linux：监听正常为何突发流量时握手排队？",
+    "relevant_sources": [
+      "R015"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-087",
+    "query": "上周的消息积压工单用了多少分钟解决？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-088",
+    "query": "当前报表任务正在运行哪个业务日期？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-089",
+    "query": "Linux：流量一大就只有一个核跑满？",
+    "relevant_sources": [
+      "R018"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-090",
+    "query": "告警片段「DataNode last contact」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R154"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-091",
+    "query": "How should I investigate filesystem still in safe mode in Hadoop?",
+    "relevant_sources": [
+      "R152"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-092",
+    "query": "Kubernetes：迁移后提示磁盘还被另一台使用？",
+    "relevant_sources": [
+      "R084"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-093",
+    "query": "讲一下蓝鲸的迁徙路线。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-094",
+    "query": "告警片段「Start request repeated too quickly」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R011"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "validation-095",
+    "query": "How should I investigate high cardinality metrics in Prometheus?",
+    "relevant_sources": [
+      "R184"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "validation-096",
+    "query": "Linux：如何分辨存储饱和与计算瓶颈？",
+    "relevant_sources": [
+      "R017"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-097",
+    "query": "Docker：打包镜像前为什么先传几个G？",
+    "relevant_sources": [
+      "R070"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "validation-098",
+    "query": "请给实验室设计一个服务器资产编号规则。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-099",
+    "query": "How much storage is free on our actual Hadoop cluster?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "validation-100",
+    "query": "Linux：内存还有余量却派生不了子进程？",
+    "relevant_sources": [
+      "R016"
+    ],
+    "kind": "symptom"
+  }
+]

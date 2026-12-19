@@ -1,0 +1,17 @@
+{
+  "build.py": "19d735bdb7518ac7c6f05a7c020217b2ccc986617e7ac47ed120464f4827039e",
+  "split.py": "6df99ab29a5f63c01929f5bb690864ded9a500914e62083a6987c8d07e5236b7",
+  "benchmark.py": "02612028dc3b79e03c674c7015466ea8ca0aeba42e43c09c182904d26256e2f0",
+  "cases.txt": "a1bfdba2f2f0bdd8cac556c3adf5ee980c3c8ed04ef4f1e3aadc3ae8aa0e40a5",
+  "negatives.txt": "1a68c3726ba0e0733c10212169cb587ccf020e2ab9eb6244c717e62233ceec2e",
+  "corpus.json": "f4e5768039377bb9176747412c7c4615e336e89d3bfef2b838c131db0a102154",
+  "sets/manifest.json": "ad0175d7b43685e0d6b5b778e717071be60cf1b15923ce180a8599e721042958",
+  "sets/dev.json": "c083f7a39a737b62966d4cfe4afaae0898e2482fc4ad1223739e4770b9e1f7e2",
+  "sets/validation.json": "dda76a18678c1d29dd392ca55c6eb6cdf751ae52d44e2064ad6dc70fd5d9a25d",
+  "sets/blind.json": "95dadf483fc353817fb8b82078e3c7e475b64bf8e587137b0b1978cdca667054",
+  "../../backend/app/knowledge/embedding.py": "5d9286d88f58cc22987e601d1a3d78abfd587e098feb63e06f292b61222e2b27",
+  "../../backend/app/knowledge/parsing.py": "6abca164d056abed02911cc3537d06ef04df35b6a210c129777c4f9100ee3cb8",
+  "../../backend/app/knowledge/ranking.py": "81cfeaa99d104a5a54e85ffaccd65ad0f78bc5e3794a41e1be32eea0fc850834",
+  "../../backend/app/knowledge/synthetic/policy.json": "41e0ea866da1566227c2d74079d2da31a77a1406ca1c8c03ca0077d789043f9b",
+  "../../backend/app/services/knowledge_search.py": "8e25bd1553a8b48ba997dfd0e1626328da0e2bfe0ec2342b97c8673d315d8c94"
+}

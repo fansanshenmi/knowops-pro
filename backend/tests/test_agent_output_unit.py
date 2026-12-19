@@ -35,6 +35,17 @@ def test_mock_is_explicit_and_valid(settings):
     assert "MOCK" in validate_output(deepcopy(raw), evidence)["summary"]
 
 
+def test_mock_diagnosis_respects_real_knowledge_index(settings):
+    from app.agent.tools import MockEmbedding, Tools
+
+    settings.diagnostic_llm_backend = "mock"
+    assert isinstance(Tools(None, settings, uuid4()).embedding, MockEmbedding)
+    settings.knowledge_embedding_backend = "api"
+    assert Tools(None, settings, uuid4()).embedding is None
+    explicit = MockEmbedding()
+    assert Tools(None, settings, uuid4(), explicit).embedding is explicit
+
+
 def test_llm_disabled_never_fakes_success(settings):
     with pytest.raises(AgentFailure, match="LLM_NOT_CONFIGURED"):
         LLM(settings).generate({}, [])

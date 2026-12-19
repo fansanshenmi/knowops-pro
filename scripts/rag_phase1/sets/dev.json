@@ -1,0 +1,1935 @@
+[
+  {
+    "id": "dev-001",
+    "query": "Docker：仓库里有项目但找不到指定版本？",
+    "relevant_sources": [
+      "R071"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-002",
+    "query": "解析不到服务名和探针端口错误怎样区分？",
+    "relevant_sources": [
+      "D02",
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-003",
+    "query": "告警片段「broadcastTimeout」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R166"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-004",
+    "query": "服务发现名称写错会在 TCP 连接之前失败吗？",
+    "relevant_sources": [
+      "D02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-005",
+    "query": "Docker：启动后立刻停止但退出码正常？",
+    "relevant_sources": [
+      "R064"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-006",
+    "query": "目前有几个实例正在运行？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-007",
+    "query": "大量缓存键在同一时刻失效怎么办？",
+    "relevant_sources": [
+      "D09"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-008",
+    "query": "How should I investigate MapReduce straggler in Hadoop?",
+    "relevant_sources": [
+      "R160"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-009",
+    "query": "现网证书上的序列号是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-010",
+    "query": "连接借出去没有归还会出现什么现象？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-011",
+    "query": "What is the capital of Canada?",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-012",
+    "query": "How should I investigate premature eviction in Redis?",
+    "relevant_sources": [
+      "R054"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-013",
+    "query": "数据库提示账号认证失败时先查什么？",
+    "relevant_sources": [
+      "D01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-014",
+    "query": "只延长TTL能解决缓存与数据库不一致吗？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-015",
+    "query": "DNS：域名刚建好为什么还提示不存在？",
+    "relevant_sources": [
+      "R118"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-016",
+    "query": "探针路径写错会造成什么结果？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-017",
+    "query": "Redis 报 connection refused 应先检查监听还是清空数据？",
+    "relevant_sources": [
+      "D03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-018",
+    "query": "如何在文档编辑器中自动生成目录？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-019",
+    "query": "Linux：目录统计比文件系统少了一大截去哪找？",
+    "relevant_sources": [
+      "R002"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-020",
+    "query": "生产系统Redis实例的真实内网地址是哪一个？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-021",
+    "query": "域名解析到错误的地址如何处理？",
+    "relevant_sources": [
+      "D02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-022",
+    "query": "写一段介绍长江的短文。",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-023",
+    "query": "连接归还正常但高峰期一直排队应该怎么扩容？",
+    "relevant_sources": [
+      "D05"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-024",
+    "query": "PostgreSQL：为什么只允许特权用户建立连接？",
+    "relevant_sources": [
+      "R044"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-025",
+    "query": "RabbitMQ：多副本队列何时失去写入能力？",
+    "relevant_sources": [
+      "R141"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-026",
+    "query": "今年公司给数据库采购的具体预算是多少？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-027",
+    "query": "古代丝绸之路经过哪些城市？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-028",
+    "query": "进程存活，HTTP 探针却提示拒绝连接，该查什么？",
+    "relevant_sources": [
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-029",
+    "query": "How should I investigate counter reset in Prometheus?",
+    "relevant_sources": [
+      "R186"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-030",
+    "query": "SQL执行缓慢与连接泄漏怎么区分？",
+    "relevant_sources": [
+      "S01",
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-031",
+    "query": "连接用完后 finally 里面应该做什么？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-032",
+    "query": "怎样在手机上调整照片的白平衡？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-033",
+    "query": "请推荐一款适合游戏的显卡。",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-034",
+    "query": "Redis 出现长脚本运行时其他命令被拒，另有Redis提示 sync_full，分别查什么？",
+    "relevant_sources": [
+      "R060",
+      "R059"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-035",
+    "query": "启动较慢的服务健康探针应该如何配置宽限期？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-036",
+    "query": "Kubernetes：扩容器显示利用率未知怎么查？",
+    "relevant_sources": [
+      "R089"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-037",
+    "query": "数据库提交成功后应该什么时候删除缓存？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-038",
+    "query": "缓存批量失效和更新后读到旧值应该分别怎么处理？",
+    "relevant_sources": [
+      "S02",
+      "D09"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-039",
+    "query": "并发回填为什么会让旧值覆盖新值？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-040",
+    "query": "订单已写入数据库，页面却读到旧缓存，如何排查？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-041",
+    "query": "TLS：升级安全策略后老客户端连不上？",
+    "relevant_sources": [
+      "R131"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-042",
+    "query": "How should I investigate class definition missing in JVM?",
+    "relevant_sources": [
+      "R115"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-043",
+    "query": "Kubernetes：发布进度到一半就不动了？",
+    "relevant_sources": [
+      "R090"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-044",
+    "query": "告警片段「certificate has expired」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R128"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-045",
+    "query": "如何区分 CPU 过载导致的探针超时和端口填错？",
+    "relevant_sources": [
+      "D06",
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-046",
+    "query": "就绪检查未通过为什么没有重启服务？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-047",
+    "query": "readiness失败是否一定要重启进程？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-048",
+    "query": "Kubernetes：重启次数越来越多间隔越来越长？",
+    "relevant_sources": [
+      "R079"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-049",
+    "query": "Elasticsearch：导出一万条之后为什么下一页失败？",
+    "relevant_sources": [
+      "R180"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-050",
+    "query": "告警片段「max_result_window」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R180"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-051",
+    "query": "哪种机制可以防止并发回填旧版本数据？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-052",
+    "query": "How should I investigate max_allowed_packet exceeded in MySQL?",
+    "relevant_sources": [
+      "R032"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-053",
+    "query": "TCP 出现短连接高峰无法分配本地地址，另有TCP提示 TcpRetransSegs，分别查什么？",
+    "relevant_sources": [
+      "R125",
+      "R124"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-054",
+    "query": "恢复演练的验收人签字扫描件在哪里？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-055",
+    "query": "这次连接池异常影响的订单总金额是多少？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-056",
+    "query": "容器这个词在现代汉语词典里怎么解释？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-057",
+    "query": "Docker：怎么减少构建时重复装包？",
+    "relevant_sources": [
+      "R069"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-058",
+    "query": "MySQL：变更记录占满盘之前要确认哪些依赖？",
+    "relevant_sources": [
+      "R033"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-059",
+    "query": "DNS：小域名正常长记录解析失败？",
+    "relevant_sources": [
+      "R121"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-060",
+    "query": "Kafka：分区还有主节点为什么写不进去？",
+    "relevant_sources": [
+      "R144"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-061",
+    "query": "缓存失效补偿任务应该在什么情况下重试？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-062",
+    "query": "How should I investigate missing image tag in Docker?",
+    "relevant_sources": [
+      "R071"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-063",
+    "query": "Prometheus 出现表达式短暂满足却未发送通知，另有Prometheus提示 resets counter，分别查什么？",
+    "relevant_sources": [
+      "R185",
+      "R186"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-064",
+    "query": "DNS：两个别名互相指向会发生什么？",
+    "relevant_sources": [
+      "R122"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-065",
+    "query": "怎样验证缓存更新策略修复有效？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-066",
+    "query": "Redis：重分片后应用一直访问旧节点？",
+    "relevant_sources": [
+      "R058"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-067",
+    "query": "RabbitMQ：一个耗时任务为什么会收到两次？",
+    "relevant_sources": [
+      "R140"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-068",
+    "query": "缓存同时过期和缓存删除失败的处置有什么差别？",
+    "relevant_sources": [
+      "D09",
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-069",
+    "query": "依赖服务响应太慢，为什么不能无限重试？",
+    "relevant_sources": [
+      "D11"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-070",
+    "query": "多实例部署如何避免连接总数超过数据库上限？",
+    "relevant_sources": [
+      "D05"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-071",
+    "query": "SQL 变慢时怎么确认有没有走索引？",
+    "relevant_sources": [
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-072",
+    "query": "Linux：已结束的任务为什么占着进程号？",
+    "relevant_sources": [
+      "R007"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-073",
+    "query": "告警片段「basic.return」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R135"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-074",
+    "query": "How should I investigate partial resync unavailable in Redis?",
+    "relevant_sources": [
+      "R059"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-075",
+    "query": "Redis：两个键分别能读一起取就报错？",
+    "relevant_sources": [
+      "R062"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-076",
+    "query": "Redis连接被拒绝是否意味着缓存数据不一致？",
+    "relevant_sources": [
+      "D03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-077",
+    "query": "Docker 出现非特权容器无法写入数据卷，另有Docker提示 port is already allocated，分别查什么？",
+    "relevant_sources": [
+      "R068",
+      "R066"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-078",
+    "query": "流量暴涨时连接池没有泄漏却容量不足，应该怎么调？",
+    "relevant_sources": [
+      "D05",
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-079",
+    "query": "How should I investigate insufficient ISR in Kafka?",
+    "relevant_sources": [
+      "R144"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-080",
+    "query": "展厅的空调今天设为多少度？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-081",
+    "query": "请求一直在等数据库连接，连接池已满怎么处理？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-082",
+    "query": "How should I investigate deployment rollout stalled in Kubernetes?",
+    "relevant_sources": [
+      "R090"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-083",
+    "query": "Prometheus：服务重启后累计数变小怎么算吞吐？",
+    "relevant_sources": [
+      "R186"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-084",
+    "query": "连接正常归还但流量增加导致等待，如何配置连接池？",
+    "relevant_sources": [
+      "D05"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-085",
+    "query": "探针请求失败时，服务名解析和端口映射分别查什么？",
+    "relevant_sources": [
+      "D02",
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-086",
+    "query": "Kubernetes 出现负载上升副本数不变，另有Kubernetes提示 untolerated taint，分别查什么？",
+    "relevant_sources": [
+      "R089",
+      "R081"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-087",
+    "query": "Hadoop 出现批处理子任务被资源管理器终止，另有Hadoop提示 YARN ACCEPTED，分别查什么？",
+    "relevant_sources": [
+      "R158",
+      "R157"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-088",
+    "query": "Which country hosted the 2012 Olympics?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-089",
+    "query": "启动宽限期过短会影响健康检查吗？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-090",
+    "query": "今天容器日志里第一行的具体内容是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-091",
+    "query": "应用在运行但探针连错端口怎么办？",
+    "relevant_sources": [
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-092",
+    "query": "Nginx：网页能打开实时推送连不上？",
+    "relevant_sources": [
+      "R100"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-093",
+    "query": "上游连接超时与读取超时应该怎样区分？",
+    "relevant_sources": [
+      "D11"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-094",
+    "query": "告警片段「OffsetOutOfRange」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R146"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-095",
+    "query": "旧缓存与缓存穿透是同一个问题吗？",
+    "relevant_sources": [
+      "S02",
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-096",
+    "query": "Linux：分配内存为什么偶尔卡很久？",
+    "relevant_sources": [
+      "R019"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-097",
+    "query": "告警片段「vmstat si so」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R005"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-098",
+    "query": "Nginx：多个域名为何展示同一首页？",
+    "relevant_sources": [
+      "R101"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-099",
+    "query": "缓存服务端口被拒绝，删数据卷能修好吗？",
+    "relevant_sources": [
+      "D03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-100",
+    "query": "Hadoop：主备切换后客户端还找旧主怎么办？",
+    "relevant_sources": [
+      "R159"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-101",
+    "query": "Redis：一个Lua任务占着整个服务？",
+    "relevant_sources": [
+      "R060"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-102",
+    "query": "Spark：结构化流延迟越来越大怎么看？",
+    "relevant_sources": [
+      "R169"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-103",
+    "query": "如何用请求关联标识追踪 HTTP500？",
+    "relevant_sources": [
+      "D10"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-104",
+    "query": "这次合成故障具体损失了多少钱？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-105",
+    "query": "How should I investigate zombie children accumulating in Linux?",
+    "relevant_sources": [
+      "R007"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-106",
+    "query": "批量设置缓存过期时间时为什么要加入随机偏移？",
+    "relevant_sources": [
+      "D09"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-107",
+    "query": "告警片段「FailedScheduling Insufficient cpu」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R080"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-108",
+    "query": "如何办理护照？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-109",
+    "query": "如何为服务器采购合同开具发票？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-110",
+    "query": "Elasticsearch：按编号能取到搜索却找不到？",
+    "relevant_sources": [
+      "R179"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-111",
+    "query": "How should I investigate hot partition key in Kafka?",
+    "relevant_sources": [
+      "R148"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-112",
+    "query": "怎样写一封请假邮件？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-113",
+    "query": "应用的 pool_size 和 max_overflow 如何调整？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-114",
+    "query": "凭据更新时能把口令打印到日志里吗？",
+    "relevant_sources": [
+      "D01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-115",
+    "query": "下周的节假日安排是什么？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-116",
+    "query": "How should I investigate PID one terminated in Docker?",
+    "relevant_sources": [
+      "R064"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-117",
+    "query": "Kubernetes：盘申请一直待定导致应用排不上？",
+    "relevant_sources": [
+      "R083"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-118",
+    "query": "How should I investigate dependency layer invalidated in Docker?",
+    "relevant_sources": [
+      "R069"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-119",
+    "query": "TCP：吞吐忽高忽低且重复发送很多？",
+    "relevant_sources": [
+      "R124"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-120",
+    "query": "How should I investigate tiny task overhead in Spark?",
+    "relevant_sources": [
+      "R171"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-121",
+    "query": "JVM：编译通过上线却找不到依赖类？",
+    "relevant_sources": [
+      "R115"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-122",
+    "query": "Redis：TTL还很长键却不见了？",
+    "relevant_sources": [
+      "R054"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-123",
+    "query": "MySQL：普通中文能保存而笑脸保存不了？",
+    "relevant_sources": [
+      "R031"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-124",
+    "query": "健康检查恢复后应看到什么HTTP响应？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-125",
+    "query": "去年十一月Redis集群真实的宕机次数是多少？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-126",
+    "query": "容器端口映射与实际监听地址不一致怎么修复？",
+    "relevant_sources": [
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-127",
+    "query": "JVM：堆很空为何分配网络缓冲失败？",
+    "relevant_sources": [
+      "R105"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-128",
+    "query": "TCP：频繁对外请求后新连接建不起来？",
+    "relevant_sources": [
+      "R125"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-129",
+    "query": "Kafka：增加消费者怎么也降不下单个分区负载？",
+    "relevant_sources": [
+      "R148"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-130",
+    "query": "服务进程还在，但readiness一直失败要检查什么？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-131",
+    "query": "Docker：换了镜像还是提示绑定失败？",
+    "relevant_sources": [
+      "R066"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-132",
+    "query": "PostgreSQL 出现周期性刷盘造成写延迟，另有PostgreSQL提示 remaining connection slots，分别查什么？",
+    "relevant_sources": [
+      "R039",
+      "R044"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-133",
+    "query": "现在机房还有多少空闲机柜？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-134",
+    "query": "线程阻塞导致健康检查超时怎样判断？",
+    "relevant_sources": [
+      "D06"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-135",
+    "query": "Linux 出现手动脚本成功而定时执行失败，另有Linux提示 logrotate status，分别查什么？",
+    "relevant_sources": [
+      "R010",
+      "R009"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-136",
+    "query": "What is the speed of sound in air?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-137",
+    "query": "缓存删除失败需要怎样补偿？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-138",
+    "query": "Prometheus：请求能返回但抓取经常超时？",
+    "relevant_sources": [
+      "R183"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-139",
+    "query": "Docker：换成普通用户后持久化失败？",
+    "relevant_sources": [
+      "R068"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-140",
+    "query": "给出线上生产数据库上一次完整备份的精确时间。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-141",
+    "query": "空闲连接越来越少且请求一直排队，要查什么？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-142",
+    "query": "如何定位阻塞链与慢查询？",
+    "relevant_sources": [
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-143",
+    "query": "Hadoop：任务提交成功却迟迟不开始计算？",
+    "relevant_sources": [
+      "R157"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-144",
+    "query": "Elasticsearch 出现并发查询返回429，另有Elasticsearch提示 flood stage disk watermark，分别查什么？",
+    "relevant_sources": [
+      "R175",
+      "R174"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-145",
+    "query": "JVM：开发机能运行部署后提示类版本过高？",
+    "relevant_sources": [
+      "R114"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-146",
+    "query": "恶意查询无效键造成缓存穿透怎么防护？",
+    "relevant_sources": [
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-147",
+    "query": "数据库阻塞链过长怎么缩短事务？",
+    "relevant_sources": [
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-148",
+    "query": "Spark：已经cache怎么第二次还会重算？",
+    "relevant_sources": [
+      "R168"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-149",
+    "query": "Kubernetes：专用机器空着却一直排不上去？",
+    "relevant_sources": [
+      "R081"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-150",
+    "query": "告警片段「lsof +L1」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R002"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-151",
+    "query": "Elasticsearch：索引部分数据读不到且状态变红？",
+    "relevant_sources": [
+      "R173"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-152",
+    "query": "怎么验证连接泄漏已经修复？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-153",
+    "query": "Elasticsearch：突然提示索引只读怎么查？",
+    "relevant_sources": [
+      "R174"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-154",
+    "query": "liveness与readiness有什么区别？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-155",
+    "query": "昨天哪个值班人员修改了健康检查端口？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-156",
+    "query": "推荐周末的徒步路线。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-157",
+    "query": "出现 HTTP500 且伴随慢 SQL 时应用和数据库分别看什么？",
+    "relevant_sources": [
+      "D04",
+      "D10"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-158",
+    "query": "Kafka：大事件为什么发不出去？",
+    "relevant_sources": [
+      "R147"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-159",
+    "query": "修改探测 URL 后要验证哪种状态码？",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-160",
+    "query": "怎样制作巧克力蛋糕？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-161",
+    "query": "三角形内角和是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-162",
+    "query": "帮我写一首春天的诗。",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-163",
+    "query": "Kafka：怎么判断积压集中在哪个分区？",
+    "relevant_sources": [
+      "R142"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-164",
+    "query": "Which Kafka topic received the most orders last night?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-165",
+    "query": "CPU打满后健康探针超时，应该怎么排查？",
+    "relevant_sources": [
+      "D06"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-166",
+    "query": "健康接口端口填错时怎么定位？",
+    "relevant_sources": [
+      "S03",
+      "D07"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-167",
+    "query": "What is the difference between upstream connect and read timeouts?",
+    "relevant_sources": [
+      "D11"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-168",
+    "query": "Kubernetes：调度器为什么认为整台机器失联？",
+    "relevant_sources": [
+      "R092"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-169",
+    "query": "How can CPU saturation cause probe timeouts?",
+    "relevant_sources": [
+      "D06"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-170",
+    "query": "Docker 出现映射端口时容器无法创建，另有Docker提示 COPY layer cache miss，分别查什么？",
+    "relevant_sources": [
+      "R066",
+      "R069"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-171",
+    "query": "为什么要短暂缓存查不到的数据？",
+    "relevant_sources": [
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-172",
+    "query": "应用返回HTTP500可以直接认定数据库出错吗？",
+    "relevant_sources": [
+      "D10"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-173",
+    "query": "Kafka：停了几天重新消费为何找不到上次进度？",
+    "relevant_sources": [
+      "R146"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-174",
+    "query": "告警片段「Seconds_Behind_Source」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R023"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-175",
+    "query": "用户名正确却一直无法通过数据库认证怎么办？",
+    "relevant_sources": [
+      "D01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-176",
+    "query": "JVM 出现新包无法在旧运行时启动，另有JVM提示 NoClassDefFoundError，分别查什么？",
+    "relevant_sources": [
+      "R114",
+      "R115"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-177",
+    "query": "当前主库的机架编号是什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-178",
+    "query": "Nginx：下载时网关临时目录持续增长？",
+    "relevant_sources": [
+      "R102"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-179",
+    "query": "上游响应慢时能无限重试吗？",
+    "relevant_sources": [
+      "D11"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-180",
+    "query": "What does a failing readiness probe do to traffic?",
+    "relevant_sources": [
+      "S03"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-181",
+    "query": "查询不存在的键把数据库压垮了，这是哪种缓存问题？",
+    "relevant_sources": [
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-182",
+    "query": "Hadoop：作业卡在百分之九十九时怎么看热点？",
+    "relevant_sources": [
+      "R160"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-183",
+    "query": "MySQL：写主库后立刻查从库为什么读到昨天的值？",
+    "relevant_sources": [
+      "R023"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-184",
+    "query": "雪崩发生前怎样做预热和限流？",
+    "relevant_sources": [
+      "D09"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-185",
+    "query": "TLS：昨天还能访问今天浏览器说证书过期？",
+    "relevant_sources": [
+      "R128"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-186",
+    "query": "告警片段「flood stage disk watermark」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R174"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-187",
+    "query": "健康检查失败时怎样区分就绪探测问题和 CPU 饱和？",
+    "relevant_sources": [
+      "S03",
+      "D06"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-188",
+    "query": "RabbitMQ：发布确认成功为什么消费端什么也没有？",
+    "relevant_sources": [
+      "R135"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-189",
+    "query": "账号密码轮换后应用无法登录数据库怎么办？",
+    "relevant_sources": [
+      "D01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-190",
+    "query": "Kubernetes 出现应用等待持久卷，另有Kubernetes提示 ProgressDeadlineExceeded，分别查什么？",
+    "relevant_sources": [
+      "R083",
+      "R090"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-191",
+    "query": "MySQL：从库日志收到了但一直不执行？",
+    "relevant_sources": [
+      "R024"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-192",
+    "query": "如何烘焙全麦面包？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-193",
+    "query": "今天缓存服务总共处理了多少订单？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-194",
+    "query": "明天北京天气怎么样？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-195",
+    "query": "MySQL 出现插入表情字符失败，另有MySQL提示 Packet too large，分别查什么？",
+    "relevant_sources": [
+      "R031",
+      "R032"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-196",
+    "query": "告警片段「Evicted DiskPressure」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R088"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-197",
+    "query": "连接池活跃数到上限且空闲数下降，先查什么？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-198",
+    "query": "公司是否已经采购了第三套备份系统？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-199",
+    "query": "回填缓存时如何避免旧数据覆盖新数据？",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-200",
+    "query": "Elasticsearch：请求突然被限流看哪种队列？",
+    "relevant_sources": [
+      "R175"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-201",
+    "query": "PostgreSQL：每隔几分钟提交都会变慢？",
+    "relevant_sources": [
+      "R039"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-202",
+    "query": "How do I confirm a connection pool leak was fixed?",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-203",
+    "query": "为什么增加连接数后不久又耗尽？",
+    "relevant_sources": [
+      "S01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-204",
+    "query": "What was the exact cache hit ratio at 9am yesterday?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-205",
+    "query": "告警片段「Storage Memory」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R168"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-206",
+    "query": "向量检索数据库如何训练图片分类模型？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-207",
+    "query": "Docker：笔记本构建的镜像在服务器上跑不起来？",
+    "relevant_sources": [
+      "R063"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-208",
+    "query": "MySQL 出现日志目录持续占用磁盘，另有MySQL提示 Incorrect string value，分别查什么？",
+    "relevant_sources": [
+      "R033",
+      "R031"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-209",
+    "query": "长事务会怎样占用连接池？",
+    "relevant_sources": [
+      "S01",
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-210",
+    "query": "Who approved the last container deployment?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-211",
+    "query": "服务名在容器里解析失败要检查哪里？",
+    "relevant_sources": [
+      "D02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-212",
+    "query": "网关线上现在配置的文件上传限制是多少字节？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-213",
+    "query": "Spark：CPU利用率低却在调度海量短任务？",
+    "relevant_sources": [
+      "R171"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-214",
+    "query": "Elasticsearch 出现写入成功后立即搜索不到，另有Elasticsearch提示 EsRejectedExecutionException，分别查什么？",
+    "relevant_sources": [
+      "R179",
+      "R175"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-215",
+    "query": "新员工的工位在哪里？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-216",
+    "query": "How should I investigate context deadline exceeded while scraping in Prometheus?",
+    "relevant_sources": [
+      "R183"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-217",
+    "query": "Redis：短暂断线为何又传整个快照？",
+    "relevant_sources": [
+      "R059"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-218",
+    "query": "怎样折一个纸飞机？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-219",
+    "query": "Linux：日志还在往昨天的文件写？",
+    "relevant_sources": [
+      "R009"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-220",
+    "query": "空结果缓存和写入后缓存失效补偿各适合什么问题？",
+    "relevant_sources": [
+      "S02",
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-221",
+    "query": "生产集群当前的 CPU 使用率具体是多少？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-222",
+    "query": "How many people joined the company last week?",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-223",
+    "query": "如何申请数据中心访客通行证？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-224",
+    "query": "Kubernetes 出现空闲节点被调度规则排除，另有Kubernetes提示 unbound PersistentVolumeClaims，分别查什么？",
+    "relevant_sources": [
+      "R081",
+      "R083"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-225",
+    "query": "Linux：敲命令都很慢且硬盘狂转？",
+    "relevant_sources": [
+      "R005"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-226",
+    "query": "数据库管理员的岗位薪资范围是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-227",
+    "query": "告警片段「CROSSSLOT」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R062"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "dev-228",
+    "query": "Hadoop：任务为什么跑一半提示超过物理内存？",
+    "relevant_sources": [
+      "R158"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-229",
+    "query": "Elasticsearch：同一字段有时数字有时文本为什么失败？",
+    "relevant_sources": [
+      "R177"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-230",
+    "query": "Kubernetes：节点为什么主动赶走运行中的副本？",
+    "relevant_sources": [
+      "R088"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-231",
+    "query": "客户端收到 500 能直接返回异常堆栈吗？",
+    "relevant_sources": [
+      "D10"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-232",
+    "query": "合成企业上周部署的数据库密码是什么？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-233",
+    "query": "咖啡豆应该如何研磨？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "dev-234",
+    "query": "Spark：为什么维表关联一直等待分发？",
+    "relevant_sources": [
+      "R166"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-235",
+    "query": "How should I investigate cyclic alias in DNS?",
+    "relevant_sources": [
+      "R122"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-236",
+    "query": "Linux 出现日志切分后新文件不再增长，另有Linux提示 defunct，分别查什么？",
+    "relevant_sources": [
+      "R009",
+      "R007"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-237",
+    "query": "Redis 服务拒绝连接与缓存穿透有哪些区别？",
+    "relevant_sources": [
+      "D03",
+      "D08"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-238",
+    "query": "月球距离地球多远？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-239",
+    "query": "Linux：同一程序放进计划任务就找不到工具？",
+    "relevant_sources": [
+      "R010"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-240",
+    "query": "Linux 出现申请内存时出现周期性长尾，另有Linux提示 cron PATH，分别查什么？",
+    "relevant_sources": [
+      "R019",
+      "R010"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "dev-241",
+    "query": "如何排查SQL执行计划和锁等待？",
+    "relevant_sources": [
+      "D04"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-242",
+    "query": "连接池出现等待如何区分泄漏和实际容量不够？",
+    "relevant_sources": [
+      "S01",
+      "D05"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-243",
+    "query": "Why does database authentication fail after password rotation?",
+    "relevant_sources": [
+      "D01"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-244",
+    "query": "Can a longer TTL fix stale cache reads after a database write?",
+    "relevant_sources": [
+      "S02"
+    ],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-245",
+    "query": "Prometheus：图上已经超过阈值为何还在等待？",
+    "relevant_sources": [
+      "R185"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-246",
+    "query": "MySQL：小批次插入正常大字段却断线？",
+    "relevant_sources": [
+      "R032"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-247",
+    "query": "服务出问题了，但是没有任何日志指标，唯一根因是什么？",
+    "relevant_sources": [],
+    "kind": "previous"
+  },
+  {
+    "id": "dev-248",
+    "query": "How should I investigate application pending allocation in Hadoop?",
+    "relevant_sources": [
+      "R157"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "dev-249",
+    "query": "Kubernetes：集群看起来不忙为什么调度器说没核？",
+    "relevant_sources": [
+      "R080"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "dev-250",
+    "query": "How should I investigate wrong virtual host in Nginx?",
+    "relevant_sources": [
+      "R101"
+    ],
+    "kind": "english"
+  }
+]

@@ -1,0 +1,203 @@
+# Linux
+索引节点耗尽|磁盘有空间仍建不了文件|df -i|归档过期小文件并监控文件数|剩几十GB为何写个空文件都失败|No space left on device with free blocks
+已删除文件占用|清理日志后空间未释放|lsof +L1|协调应用重新打开日志|目录统计比文件系统少了一大截去哪找|unlinked log still held open
+文件描述符上限|进程无法接受新连接|Too many open files|核查句柄泄漏再评估进程限额|运行几天后打开文件总报错|EMFILE on accept
+内核内存回收|业务进程无预警退出|oom-kill|定位内存峰值并调整资源预算|服务没留下异常栈就被系统杀掉|Killed process under memory pressure
+交换抖动|系统频繁换页且交互卡顿|vmstat si so|降低内存工作集并检查常驻集增长|敲命令都很慢且硬盘狂转|swap thrashing
+不可中断睡眠|负载很高却有大量空闲CPU|ps STAT D|排查阻塞设备与远端挂载|load飙升但处理器闲得很|tasks stuck in uninterruptible sleep
+僵尸进程|退出的子进程仍保留表项|defunct|检查父进程回收逻辑|已结束的任务为什么占着进程号|zombie children accumulating
+时钟漂移|多台主机记录的事件顺序颠倒|chronyc tracking|核对授时源和同步偏移|不同主机日志差了几十秒怎么校准|NTP offset increasing
+日志轮转失败|日志切分后新文件不再增长|logrotate status|核查轮转规则与重开信号|日志还在往昨天的文件写|rotated file receives new entries
+定时任务环境|手动脚本成功而定时执行失败|cron PATH|使用绝对路径并核对工作目录|同一程序放进计划任务就找不到工具|command not found in crontab
+服务启动限速|服务反复崩溃后停止拉起|Start request repeated too quickly|分析首次启动失败原因后受控重试|为什么守护程序尝试几次就放弃了|systemd start limit hit
+挂载只读|卷突然拒绝写入|Read-only file system|核查设备错误并安排离线检修|原先可写的目录现在连管理员都写不了|filesystem remounted ro
+目录遍历权限|文件可读却无法通过路径访问|namei -l|逐级检查目录执行权限|文件权限644还是提示拒绝访问|missing search permission on parent
+共享库缺失|升级后程序启动找不到依赖|error while loading shared libraries|核对动态链接器与包版本|二进制在开发机能跑换机器就报so缺失|shared object cannot be opened
+套接字积压|高峰时客户端建连间歇超时|ListenOverflows|评估接收队列与应用消费速度|监听正常为何突发流量时握手排队|accept queue overflows
+线程数耗尽|创建新任务返回资源不足|pids.current|限制并发并检查进程组配额|内存还有余量却派生不了子进程|fork resource temporarily unavailable
+磁盘请求排队|写延迟攀升伴随队列变长|iostat await|隔离高吞吐批处理并校验设备时延|如何分辨存储饱和与计算瓶颈|block device latency
+软中断偏斜|单核忙于处理网卡事件|NET_RX|检查中断亲和性与多队列分布|流量一大就只有一个核跑满|network softirq imbalance
+透明大页停顿|申请内存时出现周期性长尾|compact_stall|评估压缩整理与大页策略|分配内存为什么偶尔卡很久|THP compaction stalls
+磁盘配额不足|单个账号无法继续写入|Disk quota exceeded|核查用户块数与文件数配额|同一分区只有我的账号保存失败|user block quota reached
+# MySQL
+事务死锁|并发更新同两行有一方被回滚|ERROR 1213|统一加锁顺序并限制事务重试|两笔交易互相抢记录谁会被撤销|deadlock victim
+锁等待超时|更新语句阻塞到超时|ERROR 1205|追踪持锁会话并缩短事务|一条更新等了近一分钟才失败|lock wait timeout exceeded
+主从延迟|副本读不到刚提交的数据|Seconds_Behind_Source|比较日志接收与回放进度|写主库后立刻查从库为什么读到昨天的值|replica apply lag
+复制线程中断|副本不再应用新事件|Last_SQL_Error|核查失败事件和数据一致性|从库日志收到了但一直不执行|replica SQL thread stopped
+索引失效|查询条件带函数导致全表扫描|EXPLAIN type ALL|改为可索引的范围条件|日期列套了函数后查一天也扫全表|non sargable predicate
+覆盖索引缺失|命中索引仍需大量回表|Using index condition|比较所选字段与索引列|为什么只取主键比取整行快得多|secondary index lookup overhead
+排序落盘|排序查询临时文件激增|Sort_merge_passes|优化排序键与返回行数|排行榜查询为什么产生大量外部归并|filesort merge passes
+临时表溢出|分组统计频繁使用磁盘临时表|Created_tmp_disk_tables|缩减中间结果宽度|分组汇总时临时目录不断膨胀|temporary table spilled to disk
+缓冲池命中下降|随机物理读明显增加|Innodb_buffer_pool_reads|比较热数据量与缓冲预算|访问热门表怎么也在频繁读盘|InnoDB buffer pool misses
+元数据锁|修改表结构长期等待|Waiting for table metadata lock|定位未结束的表访问事务|没有行锁为什么加列一直排队|DDL blocked by open transaction
+字符集不匹配|插入表情字符失败|Incorrect string value|核对客户端和列的utf8mb4设置|普通中文能保存而笑脸保存不了|four byte unicode rejected
+报文超限|批量写入时连接断开|Packet too large|拆分批次并检查两端报文上限|小批次插入正常大字段却断线|max_allowed_packet exceeded
+二进制日志增长|日志目录持续占用磁盘|SHOW BINARY LOGS|依据备份和副本需求规划保留周期|变更记录占满盘之前要确认哪些依赖|binlog retention
+连接数饱和|新客户端无法登录|ERROR 1040|核对活跃会话与各服务池总量|大量睡眠会话会阻止建立新连接吗|too many connections
+间隙锁冲突|插入不存在的键也被阻塞|GAP LOCK|分析范围锁边界和隔离级别|两个不同主键为何还会互相等待|insert intention waiting
+长事务阻碍清理|历史版本链持续增长|History list length|检查最老一致性视图并拆分长读|没有大量写入为什么旧版本迟迟不回收|undo purge backlog
+# PostgreSQL
+表膨胀|删除多行后关系文件依旧很大|n_dead_tup|评估自动清理进度与空闲页复用|删掉一半行磁盘没变小怎么办|dead tuples piling up
+复制槽滞留|归档目录之外的预写日志激增|pg_replication_slots|核对下游消费位置与槽保留量|订阅端断线为什么撑满主库磁盘|inactive slot retains WAL
+检查点写入尖峰|周期性刷盘造成写延迟|checkpoint_write_time|评估检查点频率与写入平滑参数|每隔几分钟提交都会变慢|checkpoint storm
+空闲事务|长连接停在事务中无新请求|idle in transaction|核查异常分支的提交和回滚|客户端啥都没做怎么还占着快照|session left inside a transaction
+执行计划偏差|估计行数和实际相差几个数量级|EXPLAIN ANALYZE rows|检查统计信息与数据倾斜|为何优化器认为只会返回一条记录|stale column statistics
+排序内存不足|查询执行计划提示外部排序|external merge Disk|按并发预算评估work_mem|报表查询为什么要写临时文件|sort exceeded work memory
+事务编号回卷风险|数据库年龄逼近冻结阈值|age(datfrozenxid)|核查冻结任务和阻塞者|提示事务ID将耗尽应该看哪里|transaction ID wraparound warning
+连接保留槽位|普通用户登录被拒而管理连接可用|remaining connection slots|分析会话占用与保留连接数|为什么只允许特权用户建立连接|reserved connection slots
+副本查询取消|只读副本上的长查询被中断|conflict with recovery|核对回放冲突和可接受延迟|备库查询怎么一边读一边被取消|standby recovery conflict
+扩展不可见|向量类型无法识别|type vector does not exist|核对目标库扩展与搜索路径|明明装过pgvector还是建不了向量列|extension missing in current database
+序列错位|数据导入后自增主键冲突|duplicate key violates unique constraint|比对序列位置和已分配主键|恢复备份后第一条新增就说主键重复|sequence behind table maximum
+归档失败|归档程序反复返回失败|pg_stat_archiver|核查归档目标空间和权限|为什么备份链条停在同一个日志段|failed archive count rising
+并发建索引中断|索引存在但查询不用|indisvalid|核查失败状态并安排受控重建|建索引任务中断后怎么检查有效性|invalid concurrent index
+通知队列积压|异步通知占用不断上升|pg_notification_queue_usage|定位监听端长事务|订阅端在线却不消费消息|LISTEN NOTIFY backlog
+逻辑复制缺主键|发布表更新操作报错|replica identity|核对发布范围和行标识配置|为什么发布表只能插入不能更新|published updates need row identity
+# Redis
+热键击穿|单个热点过期引发回源洪峰|hot key miss|评估请求合并和异步刷新|只一个商品过期怎么把数据库打满|cache stampede on one item
+大键延迟|操作超大集合阻塞其他请求|MEMORY USAGE|拆分集合并限制单次读取量|拉取一个用户列表让其他命令也变慢|oversized collection
+内存淘汰|尚未到期的数据提前消失|evicted_keys|检查内存上限和淘汰策略|TTL还很长键却不见了|premature eviction
+持久化异常|快照失败后写入被拒|MISCONF|检查快照目录权限和磁盘|还能读但所有更新都失败|background saving failed
+追加日志刷盘|写延迟与同步落盘相关|aof_delayed_fsync|核查磁盘延迟及持久性目标|追加文件同步太慢从哪里看|delayed fsync
+集群槽迁移|访问键时收到临时重定向|ASK redirection|核对迁移双方与客户端支持|扩容期间请求被临时指向另一个节点|slot migration redirect
+客户端路由陈旧|集群请求反复被永久重定向|MOVED|刷新客户端槽位映射|重分片后应用一直访问旧节点|stale cluster map
+副本全量同步|从节点反复传输完整数据集|sync_full|比较断线窗口和复制积压缓冲|短暂断线为何又传整个快照|partial resync unavailable
+脚本阻塞|长脚本运行时其他命令被拒|BUSY running a script|限制脚本输入规模并拆分计算|一个Lua任务占着整个服务|long running script
+连接上限|新客户端被达到限额拒绝|max number of clients reached|分析连接复用与空闲连接|网络可达却说客户太多|maxclients exhausted
+跨槽操作|多键命令因分布位置失败|CROSSSLOT|检查键标签与分片布局|两个键分别能读一起取就报错|multi key operation across shards
+# Docker
+镜像架构不符|容器启动即报格式错误|exec format error|对照宿主处理器与镜像平台|笔记本构建的镜像在服务器上跑不起来|wrong platform image
+启动命令退出|容器成功退出却没有后台服务|Exited 0|核查主进程是否在前台运行|启动后立刻停止但退出码正常|PID one terminated
+内存限制触发|容器在大批量作业时被杀|OOMKilled|比较内存峰值与容器上限|退出码137怎么确认是不是超额|container killed at memory limit
+宿主端口占用|映射端口时容器无法创建|port is already allocated|核对宿主监听地址和已发布端口|换了镜像还是提示绑定失败|host port collision
+绑定挂载遮蔽|镜像内置配置在启动后消失|bind mount destination|对照挂载目标与镜像目录|增加目录映射后原来的文件去哪了|mounted directory hides image files
+卷权限冲突|非特权容器无法写入数据卷|Permission denied UID|对齐进程身份与目录授权|换成普通用户后持久化失败|volume ownership mismatch
+构建缓存失效|只改一行源码就重新下载依赖|COPY layer cache miss|分离依赖清单与高频源码层|怎么减少构建时重复装包|dependency layer invalidated
+构建上下文过大|传送构建目录耗时异常|transferring context|用忽略清单排除构建产物|打包镜像前为什么先传几个G|huge build context
+镜像标签不存在|拉取镜像清单失败|manifest unknown|核对仓库地址与标签发布记录|仓库里有项目但找不到指定版本|missing image tag
+容器日志膨胀|标准输出持续占满主机分区|json-file log size|规划日志轮转和输出采样|业务数据很少为何容器目录特别大|unbounded container logs
+容器网络隔离|同机两个容器互相无法解析|NetworkMode|核对共享网络和服务别名|同一宿主为何按容器名访问失败|containers on separate bridges
+回环监听|端口映射正常却无法访问进程|listen 127.0.0.1|核对容器内监听接口与发布范围|进容器访问成功从宿主访问失败|application bound to loopback
+健康状态异常|进程运行但健康检查命令失败|Healthcheck exit code|确认镜像内探测工具与命令存在|镜像精简后为什么一直不健康|health command missing
+构建空间不足|构建层写入失败|overlay2 no space|确认构建缓存占用和工作盘余量|构建机器打包中途提示没有空间|layer filesystem full
+服务依赖未就绪|编排启动时应用先于数据库可用|depends_on condition|使用就绪检查和有限退避|手工重试正常首次启动必失败|dependency startup race
+# Kubernetes
+镜像拉取退避|工作负载始终未启动|ImagePullBackOff|核查镜像标签与仓库授权引用|新副本一直卡在下载阶段|image pull backoff
+循环崩溃|容器反复启动又退出|CrashLoopBackOff|检查上一次退出日志与启动配置|重启次数越来越多间隔越来越长|pod restart loop
+调度资源不足|工作负载长期等待节点|FailedScheduling Insufficient cpu|比较资源请求和节点可分配容量|集群看起来不忙为什么调度器说没核|pending due to requests
+污点不容忍|空闲节点被调度规则排除|untolerated taint|检查节点用途与容忍声明|专用机器空着却一直排不上去|taint mismatch
+亲和约束冲突|全部节点不满足选择条件|node affinity mismatch|比对节点标签与必选表达式|改节点标签后新副本无法落地|node selector excludes all nodes
+存储声明未绑定|应用等待持久卷|unbound PersistentVolumeClaims|核查存储类和访问模式|盘申请一直待定导致应用排不上|claim stuck pending
+存储多点挂载|漂移后新节点挂盘失败|Multi-Attach error|确认旧节点卸载完成和卷访问模式|迁移后提示磁盘还被另一台使用|volume attached elsewhere
+服务无端点|服务名可解析但后端列表为空|EndpointSlice|核查选择器标签与就绪状态|集群内部地址有了为何找不到任何实例|no service endpoints
+配置更新未生效|配置对象修改后进程仍读旧值|ConfigMap envFrom|区分环境变量快照与卷更新|改配置后环境变量怎么没变|stale injected configuration
+密钥引用缺失|创建容器配置阶段失败|CreateContainerConfigError|核对引用对象和键名是否存在|应用还没启动就说缺少引用项|secret key reference missing
+驱逐磁盘压力|节点清退临时存储大户|Evicted DiskPressure|核查临时卷与容器日志预算|节点为什么主动赶走运行中的副本|ephemeral storage pressure
+水平扩容失灵|负载上升副本数不变|FailedGetResourceMetric|核查指标服务与资源请求基线|扩容器显示利用率未知怎么查|HPA missing metrics
+滚动更新超期|发布卡在部分新副本可用|ProgressDeadlineExceeded|比较新旧副本状态和可用预算|发布进度到一半就不动了|deployment rollout stalled
+网络策略拦截|仅跨命名空间连接超时|NetworkPolicy egress|核对源出站和目标入站规则|同一命名空间能通跨空间不通|namespace traffic denied
+节点失联|节点不再更新租约|NodeNotReady|检查节点代理心跳与控制面连通性|调度器为什么认为整台机器失联|kubelet lease expired
+配额阻止创建|命名空间拒绝新副本|exceeded quota|核对配额使用量和新增请求|节点有空间却说项目额度耗尽|namespace resource quota
+中断预算阻塞|节点维护时无法驱逐副本|disruption budget|评估健康副本数与最小可用数|维护排空卡在最后一个实例|eviction violates PDB
+# Nginx
+上游拒绝|反向代理返回502|connect failed 111|确认后端监听与代理目标|网关连后端直接被拒该从哪里查|bad gateway connection refused
+上游读超时|反向代理返回504|upstream timed out reading response header|对比后端耗时与读取超时|后端接到请求了为何网关等不到响应头|gateway timeout
+上传体积限制|大文件上传返回413|client intended to send too large body|核对各代理层请求体限制|小附件正常大附件到不了应用|payload too large
+请求头过长|携带大量Cookie返回400|request header or cookie too large|缩减冗余字段并核查头缓冲|清除浏览器状态后才能访问|oversized request headers
+代理路径重写|转发后接口路径多了一层前缀|proxy_pass URI|比对位置匹配和尾部斜杠|后端直调正常经过代理就404|incorrect upstream path
+长连接升级失败|实时连接握手返回普通响应|Upgrade websocket|核查协议版本与升级头传递|网页能打开实时推送连不上|websocket handshake failed
+虚拟主机错配|访问域名返回默认站点|server_name|核查主机头与监听组|多个域名为何展示同一首页|wrong virtual host
+代理缓冲落盘|大响应触发临时文件写入|upstream response buffered to a temporary file|评估响应大小与缓冲区预算|下载时网关临时目录持续增长|response spills to disk
+# JVM
+堆空间不足|大对象分配失败|Java heap space|检查存活对象和堆增长曲线|垃圾收集后可用空间仍持续减少|heap exhausted
+元空间泄漏|反复部署后类元数据耗尽|OutOfMemoryError Metaspace|追踪类加载器和卸载计数|每发布一次类数量只增不减|class metadata leak
+直接内存耗尽|网络缓冲分配失败|Direct buffer memory|核对堆外池与缓冲释放|堆很空为何分配网络缓冲失败|native buffer allocation failure
+栈溢出|单个请求重复相同调用帧|StackOverflowError|检查递归终止条件|异常堆栈为什么一屏都是同一方法|recursive call depth
+本地线程创建失败|进程无法再启动线程|unable to create native thread|核对线程池和系统任务限额|堆没满却无法新建工作线程|native thread creation failed
+频繁全量回收|应用周期性长时间停顿|Full GC|对照老年代占用与晋升速率|老年代为什么收完马上又满了|repeated major collections
+大对象分区压力|连续区域分配失败|G1 Humongous|核查超大数组与区域碎片|大数组分配为何拖慢整个应用|humongous regions
+线程互锁|请求线程互相等待持有的监视器|Found one Java-level deadlock|分析锁顺序与循环依赖|线程转储里两把锁相互等待|monitor deadlock
+线程池拒绝|异步任务停止入队|RejectedExecutionException|检查队列容量和消费耗时|后台任务提交时报拒绝|executor queue saturated
+安全点停顿|低回收耗时仍有全局长暂停|time to safepoint|分析到达安全点耗时和长循环|没有明显GC却出现全局停顿|slow safepoint synchronization
+代码缓存耗尽|运行一段时间后编译被禁用|CodeCache is full|核对编译占用和热点方法数量|越跑越慢提示编译器停用了|JIT disabled
+字节码不匹配|新包无法在旧运行时启动|UnsupportedClassVersionError|对齐编译目标和运行时版本|开发机能运行部署后提示类版本过高|newer class file version
+类依赖缺失|加载业务类时报错|NoClassDefFoundError|核对构建产物与运行时类路径|编译通过上线却找不到依赖类|class definition missing
+方法签名冲突|调用依赖方法运行时失败|NoSuchMethodError|核对实际加载的依赖版本|为什么编译时存在的方法运行时消失|incompatible library method
+锁竞争|大量线程在同一同步块排队|BLOCKED monitor|缩小临界区并分析持锁时间|吞吐量随线程增加反而下降|synchronized contention
+# DNS
+负缓存|新增域名后部分客户端仍失败|NXDOMAIN TTL|检查递归缓存中的否定应答周期|域名刚建好为什么还提示不存在|cached negative answer
+记录陈旧|迁移后仍访问旧地址|A record TTL|对比权威记录与递归缓存剩余时间|切换地址后部分机器还去老机房|stale resolver answer
+搜索域放大|解析短名称产生大量请求|ndots search|核查限定名称和搜索后缀|一次访问为什么发了好多次域名查询|suffix expansion
+解析截断|大响应无法完成解析|TC flag|检查解析服务的TCP回退路径|小域名正常长记录解析失败|truncated DNS response
+别名循环|域名解析反复指向自身|CNAME loop|梳理别名链终点|两个别名互相指向会发生什么|cyclic alias
+# TCP
+路径分片黑洞|小请求正常大包传输停滞|PMTU|核查路径最大传输单元与反馈报文|能握手但传大文件就卡住|MTU black hole
+重传升高|传输抖动伴随丢包|TcpRetransSegs|分段对比链路错误和拥塞趋势|吞吐忽高忽低且重复发送很多|packet retransmission
+临时端口耗尽|短连接高峰无法分配本地地址|Cannot assign requested address|分析连接复用与本地端口占用|频繁对外请求后新连接建不起来|ephemeral port exhaustion
+半关闭堆积|对端关闭后本地连接不释放|CLOSE_WAIT|检查应用关闭路径与连接所有者|对方断开了为何本地套接字留下很多|peer closed sockets linger
+接收窗口耗尽|发送方暂停传输|ZeroWindow|核查接收端读取速度与背压|没有丢包发送却一直停住|receiver window closed
+# TLS
+证书到期|安全连接被时间校验拒绝|certificate has expired|核对有效期与系统时钟|昨天还能访问今天浏览器说证书过期|expired server certificate
+主机名不符|证书与访问域名不一致|hostname mismatch SAN|核对目标名称和证书覆盖范围|同一证书为什么换域名就报错|name verification failed
+链不完整|部分客户端无法建立信任|unable to get local issuer certificate|核查中间证书和客户端信任库|浏览器可以访问而新容器不信任证书|missing intermediate certificate
+协议协商失败|握手双方没有共同协议|protocol version alert|核对客户端支持范围和服务端最低版本|升级安全策略后老客户端连不上|unsupported TLS version
+# RabbitMQ
+未确认积压|投递后长期没有确认|messages_unacknowledged|核查消费完成路径和预取量|消息发给消费者了为什么还占着队列|unacked deliveries
+待消费积压|生产快于消费|messages_ready|比较入队速率与在线消费能力|未投递消息不断增多如何定位|ready backlog
+死信增长|异常消息集中转入隔离队列|x-death|检查拒绝原因和重试边界|怎样知道消息为何进入死信|dead letter routing
+无法路由|生产成功却没有队列收到|basic.return|检查交换机绑定和路由键|发布确认成功为什么消费端什么也没有|unroutable message
+内存水位|代理暂停接收新发布|connection.blocked memory|核查内存告警与队列驻留量|消费者还能读为何发布端卡住|broker memory alarm
+磁盘水位|节点因剩余空间阻塞生产|disk_free_limit|核对磁盘余量与持久消息增长|磁盘没满为什么拒绝生产|low disk alarm
+通道耗尽|客户端无法新建逻辑通道|channel_max|核查通道复用和关闭行为|连接不多却建不了新信道|channel limit reached
+队列声明冲突|应用启动时队列声明失败|PRECONDITION_FAILED inequivalent arg|对齐已存在队列与声明参数|同名队列更改持久属性为何失败|incompatible queue declaration
+消费确认超时|长任务导致通道关闭重投|delivery acknowledgement timed out|评估处理时长和确认时限|一个耗时任务为什么会收到两次|consumer acknowledgement timeout
+仲裁队列失去多数|节点离线后队列不可用|quorum queue unavailable|核查成员健康和多数派连通性|多副本队列何时失去写入能力|lost majority
+# Kafka
+消费滞后|消费位点落后日志末端|records-lag-max|比较分区写入速度与处理速度|怎么判断积压集中在哪个分区|consumer offset lag
+频繁再平衡|消费者组不断重新分配|max.poll.interval.ms|核对批处理耗时与轮询间隔|为什么处理慢会被踢出消费组|rebalance loop
+同步副本不足|生产者确认失败|NotEnoughReplicas|检查同步副本集合与最小要求|分区还有主节点为什么写不进去|insufficient ISR
+无分区领导者|分区暂时不可读写|LeaderNotAvailable|核查控制器选举和代理可用性|主题存在却找不到负责的节点|offline partition leader
+位点越界|消费者从已过期位置读取|OffsetOutOfRange|核对最早保留位置和恢复策略|停了几天重新消费为何找不到上次进度|offset below log start
+消息体过大|生产记录被大小限制拒绝|RecordTooLargeException|对齐生产端与主题批次限制|大事件为什么发不出去|message exceeds maximum size
+分区倾斜|少量分区独占写入|BytesInPerSec|分析分区键频率与热点业务|增加消费者怎么也降不下单个分区负载|hot partition key
+元数据地址不可达|连接引导节点后访问代理失败|advertised.listeners|核查发布地址对客户端的可达性|第一跳能连为什么拿到节点列表后超时|unreachable advertised broker
+重复投递|消费成功但重启后再次处理|commit failed|核查提交时机与业务幂等|为什么进程重启后旧订单又来一次|replayed after offset commit failure
+保留策略偏差|历史记录早于预期消失|retention.bytes|对比按时间与大小生效的保留限制|设置七天为什么两天前就读不到|log segment expired early
+# Hadoop
+安全模式|文件系统只读且无法新建目录|NameNode SafeMode|核对已报告块比例和节点心跳|集群刚启动为什么拒绝写入|filesystem still in safe mode
+副本不足|块副本数低于期望|Under replicated blocks|核查可用数据节点和放置约束|文件还能读为什么报告冗余不足|block replication deficit
+数据节点失联|存储节点在管理界面变为死亡|DataNode last contact|检查心跳链路和节点磁盘|一台机器的存储容量突然消失|dead datanode
+小文件压力|管理节点堆占用持续偏高|FilesTotal|比较文件数量与平均块大小|数据量不大为什么元数据占满内存|namenode small files
+目录空间配额|指定路径写入失败|DSQuotaExceededException|按副本倍数核对目录容量|集群有空间为什么项目目录写不进|HDFS space quota
+资源队列等待|申请长期停留在已接受状态|YARN ACCEPTED|核查队列容量和主容器配额|任务提交成功却迟迟不开始计算|application pending allocation
+容器超内存|批处理子任务被资源管理器终止|Container killed by YARN|比较物理内存峰值和容器预算|任务为什么跑一半提示超过物理内存|container physical memory exceeded
+高可用备用拒写|客户端误连备用管理节点|StandbyException|核对逻辑服务名与故障切换配置|主备切换后客户端还找旧主怎么办|operation on standby namenode
+作业尾部拖延|少数归约任务耗时极长|Reduce input records|比较各分区记录数与节点速度|作业卡在百分之九十九时怎么看热点|MapReduce straggler
+块无法定位|读取文件特定位置失败|BlockMissingException|核对块位置和健康副本清单|只有文件的一段读不了怎么办|no live replica for block
+# Spark
+数据倾斜|单个任务输入远高于中位数|Shuffle Read Size|检查热点键并评估拆分聚合|同一阶段只剩一个任务跑很久|skewed shuffle partition
+执行器丢失|工作进程断开导致任务重算|ExecutorLostFailure|核对退出原因与节点资源事件|计算节点突然不见了为什么重算|executor removed
+驱动结果超限|汇总分区数据到驱动端失败|spark.driver.maxResultSize|减少收集范围并优先分布式写出|collect为何收不回来全部结果|serialized results too large
+洗牌拉取失败|下游阶段取不到中间块|FetchFailedException|检查上游执行器和临时盘存活|阶段重试总说取不到上游输出|shuffle fetch failure
+广播等待超时|小表连接长时间等待广播|broadcastTimeout|核对实际表大小和构建耗时|为什么维表关联一直等待分发|broadcast join timed out
+序列化错误|任务闭包无法发送给执行器|Task not serializable|排查捕获的外部连接对象|本地跑得通集群说对象不能传输|closure serialization failed
+缓存驱逐|重复计算已持久化的数据集|Storage Memory|分析存储级别和执行内存竞争|已经cache怎么第二次还会重算|cached partitions evicted
+流处理积压|微批次耗时超过触发间隔|processedRowsPerSecond|比较输入速率与可持续处理能力|结构化流延迟越来越大怎么看|streaming backlog
+状态存储增长|流式聚合状态行数持续上涨|numRowsTotal|核对事件时间水位与过期条件|窗口结束后为什么状态还留着|watermark not advancing
+分区过细|大量小任务耗时集中在调度|Scheduler Delay|核查分区数量和单任务输入量|CPU利用率低却在调度海量短任务|tiny task overhead
+# Elasticsearch
+副本未分配|集群呈黄色且主分片可用|unassigned replica|核对节点数量与分配约束|只有一台机器集群为什么一直黄|yellow cluster replicas
+主分片不可用|集群呈红色且部分查询失败|unassigned primary|核查分配解释和有效副本|索引部分数据读不到且状态变红|red cluster
+水位只读保护|索引拒绝文档写入|flood stage disk watermark|核查磁盘压力与只读保护状态|突然提示索引只读怎么查|read only allow delete
+搜索线程池过载|并发查询返回429|EsRejectedExecutionException|对比搜索队列与慢查询占用|请求突然被限流看哪种队列|search thread pool rejected
+熔断保护|大聚合请求被提前拒绝|circuit_breaking_exception|评估桶数量与堆内存估计值|统计维度一多就报预计内存太大|parent circuit breaker
+字段映射冲突|新增文档字段解析失败|mapper_parsing_exception|比对输入类型和现有映射|同一字段有时数字有时文本为什么失败|field type conflict
+字段爆炸|动态字段超过索引限制|total_fields.limit|控制动态键并核查模板|每个用户一个字段导致无法新增文档|mapping explosion
+刷新可见性|写入成功后立即搜索不到|refresh_interval|对比按ID读取和搜索可见时间|按编号能取到搜索却找不到|near real time visibility
+深分页限制|翻到后面页码报错|max_result_window|评估稳定排序与游标分页|导出一万条之后为什么下一页失败|deep pagination limit
+聚合字段错误|文本列无法直接用于分组|fielddata disabled|核对精确值子字段和分词配置|全文字段为什么不能直接按值统计|aggregate on keyword subfield
+# Prometheus
+抓取目标离线|监控目标显示不可用|up equals zero|核对抓取路径和网络连通性|服务还活着监控面板却显示掉线|scrape target down
+采集超时|指标端点返回太慢|scrape_duration_seconds|比较采集时限和指标生成代价|请求能返回但抓取经常超时|context deadline exceeded while scraping
+标签基数膨胀|时序数量剧增伴随内存增长|prometheus_tsdb_head_series|排查高变化标签并评估聚合|把订单号放标签为什么内存爆了|high cardinality metrics
+告警未触发|表达式短暂满足却未发送通知|pending for duration|核对持续时间和评估间隔|图上已经超过阈值为何还在等待|alert never reaches firing
+计数器重置|实例重启后速率图出现异常|resets counter|检查重置点与先求速率后聚合顺序|服务重启后累计数变小怎么算吞吐|counter reset

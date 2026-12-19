@@ -1,5 +1,6 @@
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from pydantic import SecretStr, ValidationError
@@ -43,6 +44,35 @@ def test_dimension_normalization_and_query_policy(adapter, monkeypatch):
     with pytest.raises(EmbeddingFailure, match="EXTERNAL_SOURCE_NOT_APPROVED"):
         adapter.encode(["unapproved private text"], source_hash="b" * 64)
     assert len(calls) == 1
+
+
+def test_query_cache_rechecks_policy_and_expires(adapter, monkeypatch):
+    import app.knowledge.embedding as embedding
+
+    calls = []
+    monkeypatch.setattr(embedding, "_SHARDS", [(embedding.Lock(), embedding.OrderedDict())])
+    monkeypatch.setattr(embedding, "monotonic", lambda: 0)
+
+    def encode(texts):
+        calls.append(texts)
+        if len(calls) == 1:
+            raise EmbeddingFailure("EMBEDDING_UNAVAILABLE")
+        return [[1.0] + [0.0] * 1023]
+
+    monkeypatch.setattr(adapter, "encode", encode)
+    with pytest.raises(EmbeddingFailure):
+        adapter.query_vector("合成问题")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(adapter.query_vector, ["合成问题"] * 8))
+    results[0][0] = 0
+    assert adapter.query_vector("合成问题")[0] == 1
+    assert len(calls) == 2
+    monkeypatch.setattr(embedding, "monotonic", lambda: 601)
+    adapter.query_vector("合成问题")
+    assert len(calls) == 3
+    adapter.policy["query_sha256"].clear()
+    with pytest.raises(EmbeddingFailure, match="EXTERNAL_QUERY_NOT_APPROVED"):
+        adapter.query_vector("合成问题")
 
 
 @pytest.mark.parametrize(
@@ -113,7 +143,7 @@ def test_synthetic_manifest_matches_committed_bytes():
     policy = json.loads((root / "policy.json").read_text(encoding="utf-8"))
     actual = {
         hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in root.iterdir()
+        for path in root.rglob("*")
         if path.suffix in {".txt", ".md", ".pdf"}
     }
     assert actual == set(policy["source_sha256"])

@@ -84,7 +84,11 @@ class Tools:
     def __init__(self, sessions, settings, run_id, embedding=None):
         self.sessions, self.settings, self.run_id = sessions, settings, run_id
         self.embedding = embedding
-        if embedding is None and settings.diagnostic_llm_backend == "mock":
+        if (
+            embedding is None
+            and settings.diagnostic_llm_backend == "mock"
+            and settings.knowledge_embedding_backend != "api"
+        ):
             self.embedding = MockEmbedding()
 
     def call(self, name, state):
