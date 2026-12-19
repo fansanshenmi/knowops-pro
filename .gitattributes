@@ -7,3 +7,5 @@ backend/app/knowledge/synthetic/*.md text eol=lf
 backend/app/knowledge/synthetic/*.json text eol=lf
 backend/app/knowledge/synthetic/*.pdf binary
 backend/app/agent/*.json text eol=lf
+backend/app/knowledge/synthetic/phase1/*.md text eol=lf
+scripts/rag_phase1/** text eol=lf

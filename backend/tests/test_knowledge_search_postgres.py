@@ -87,6 +87,30 @@ def test_failed_new_version_preserves_old_search(indexed):
         assert result[0]["content"] == "Synthetic 0"
 
 
+def test_bilingual_rerank_keeps_document_scope_and_distance(indexed):
+    db, data = indexed
+    store = FileStore(db.settings.knowledge_storage_path)
+    stored = store.save(UploadFile(filename="probe.txt", file=BytesIO(b"Probe URL path")))
+    with db.sessions() as session:
+        row = add_version(session, db.ids["admin"], stored, store, title="Probe")
+    claim = claim_job(db.sessions, row["job_id"], db.settings)
+    pieces = chunks(parse(store.path(stored.key), stored.mime))
+    vector = [0.9, 0.19**0.5] + [0.0] * 1022
+    publish(db.sessions, claim, pieces, [vector], db.settings.embedding_model, PIPELINE)
+    with db.sessions() as session:
+        user = session.get(User, db.ids["operator"])
+        request = SearchRequest(query="探针路径", top_k=1)
+        hits = search(session, user, request, db.settings, QueryVector())
+        assert hits[0]["content"] == "Probe URL path"
+        assert hits[0]["distance"] == pytest.approx(0.1, abs=1e-6)
+        assert "matches" not in hits[0]
+        request.document_ids = [data[0]["document_id"]]
+        hits = search(session, user, request, db.settings, QueryVector())
+        assert hits[0]["content"] == "Synthetic 0"
+        request.document_ids = [data[1]["document_id"]]
+        assert search(session, user, request, db.settings, QueryVector()) == []
+
+
 def test_reviewer_denied_before_embedding(indexed):
     db, _ = indexed
     with db.sessions() as session, pytest.raises(HTTPException) as error:

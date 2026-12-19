@@ -117,6 +117,33 @@ def chunks(document: ParsedDocument, size: int = 350, overlap: int = 50) -> list
     if not 0 <= overlap < size:
         raise ValueError("Overlap must be smaller than chunk size")
     text = document.text
+    # A standalone thematic break separates independent runbook sections.
+    # Keep the normal sliding window for long sections and original citation offsets.
+    if not document.pages and text.startswith("#") and "\n\n---\n\n" in text:
+        sections = text.split("\n\n---\n\n")
+        if len(sections) > 5000:
+            raise ParseFailure("CHUNK_LIMIT")
+        result = []
+        offset = 0
+        for section in sections:
+            if section.strip():
+                part = ParsedDocument(section, [], "", "")
+                for piece in chunks(part, size, overlap):
+                    result.append(
+                        Chunk(
+                            len(result),
+                            piece.content,
+                            offset + piece.char_start,
+                            offset + piece.char_end,
+                            None,
+                            None,
+                            piece.headings,
+                        )
+                    )
+                    if len(result) > 5000:
+                        raise ParseFailure("CHUNK_LIMIT")
+            offset += len(section) + len("\n\n---\n\n")
+        return result
     tokens = list(re.finditer(r"[\u4e00-\u9fff]|[A-Za-z0-9_]{1,16}|[^\s]", text))
     headings = list(re.finditer(r"(?m)^(#{1,6})[ \t]+(.+)$", text))
     result, cursor = [], 0
@@ -126,8 +153,8 @@ def chunks(document: ParsedDocument, size: int = 350, overlap: int = 50) -> list
         end = tokens[end_token - 1].end()
         # Prefer a paragraph/sentence ending near the desired maximum size.
         if end_token < len(tokens):
-            lower = tokens[cursor + max(overlap + 1, size * 2 // 3)].start()
-            boundaries = list(re.finditer(r"\n\n|[。！？.!?](?:\s|$)", text[lower:end]))
+            lower = tokens[cursor + max(overlap, size * 2 // 3)].start()
+            boundaries = list(re.finditer(r"\n\n|[。！？]|[.!?](?=\s|$)", text[lower:end]))
             if boundaries:
                 end = lower + boundaries[-1].end()
                 while end_token > cursor + overlap + 1 and tokens[end_token - 1].start() >= end:

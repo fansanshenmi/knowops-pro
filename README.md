@@ -25,6 +25,12 @@ flowchart LR
 
 Vue 3 工作台通过 FastAPI 访问工单与审批服务。LangGraph 管理诊断步骤，PostgreSQL 和 pgvector 保存业务记录、检查点与知识向量。Celery 使用 Redis 分发后台任务。
 
+## 知识检索实验
+
+使用 200 份合成运维文档、1,130 个片段和 500 条标注查询对比四种检索策略。在 150 条独立盲测题中，混合检索对 120 条有证据问题的 Recall@5 为 91.67%，当前规则重排序为 88.33%。两者均对 30 条无证据问题中的 25 条返回空结果。
+
+[实验报告](docs/rag-phase1/README.md) · [逐题结果](docs/rag-phase1/blind.json) · [复现方法](scripts/rag_phase1/README.md)
+
 ## 文档
 
 | 用途 | 入口 |

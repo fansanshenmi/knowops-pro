@@ -52,3 +52,13 @@ def test_page_provenance():
     document = ParsedDocument("甲乙丙丁戊己庚辛", [(1, 0, 4), (2, 4, 8)], "", "digest")
     piece = chunks(document, size=8, overlap=1)[0]
     assert (piece.page_start, piece.page_end) == (1, 2)
+
+
+def test_chinese_sentence_boundary_without_whitespace(tmp_path):
+    path = tmp_path / "manual.txt"
+    path.write_text("检查服务端口。重启前核对配置。", encoding="utf-8")
+    document = parse(path, "text/plain")
+    pieces = chunks(document, size=9, overlap=2)
+    assert pieces[0].content == "检查服务端口。"
+    assert pieces[1].char_start == pieces[0].char_end - 2
+    assert pieces[-1].char_end == len(document.text)

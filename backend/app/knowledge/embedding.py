@@ -3,6 +3,9 @@
 import hashlib
 import json
 import math
+from collections import OrderedDict
+from threading import Lock
+from time import monotonic
 from typing import Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -11,6 +14,9 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from app.core.config import Settings
 
 PIPELINE = "api-v4:1024:normalize-v1:split350-50-v1"
+
+# Cache only approved query vectors. Each shard serializes concurrent misses for a key.
+_SHARDS = [(Lock(), OrderedDict()) for _ in range(32)]
 
 
 class EmbeddingFailure(Exception):
@@ -52,6 +58,24 @@ class ApiEmbedding:
             )
         except (OSError, ValueError):
             raise EmbeddingFailure("SYNTHETIC_POLICY_UNAVAILABLE") from None
+
+    def query_vector(self, query: str) -> list[float]:
+        digest = hashlib.sha256(query.encode()).hexdigest()
+        if digest not in self.policy["query_sha256"]:
+            raise EmbeddingFailure("EXTERNAL_QUERY_NOT_APPROVED")
+        key = (self.base, self.settings.embedding_model, self.settings.embedding_dimension, digest)
+        lock, cache = _SHARDS[hash(key) % len(_SHARDS)]
+        with lock:
+            entry = cache.get(key)
+            if entry and monotonic() < entry[0]:
+                cache.move_to_end(key)
+                return list(entry[1])
+            vector = self.encode([query])[0]
+            cache[key] = (monotonic() + 600, tuple(vector))
+            cache.move_to_end(key)
+            if len(cache) > 8:
+                cache.popitem(last=False)
+            return vector
 
     def encode(self, texts, source_hash=None):
         if not texts or any(

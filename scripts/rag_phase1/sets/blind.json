@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "blind-001",
+    "query": "Docker：构建机器打包中途提示没有空间？",
+    "relevant_sources": [
+      "R076"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-002",
+    "query": "Kafka：为什么处理慢会被踢出消费组？",
+    "relevant_sources": [
+      "R143"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-003",
+    "query": "MySQL：日期列套了函数后查一天也扫全表？",
+    "relevant_sources": [
+      "R025"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-004",
+    "query": "MySQL：分组汇总时临时目录不断膨胀？",
+    "relevant_sources": [
+      "R028"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-005",
+    "query": "Nginx：后端直调正常经过代理就404？",
+    "relevant_sources": [
+      "R099"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-006",
+    "query": "Python中怎样绘制一张饼图？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-007",
+    "query": "Kubernetes：集群内部地址有了为何找不到任何实例？",
+    "relevant_sources": [
+      "R085"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-008",
+    "query": "PostgreSQL：报表查询为什么要写临时文件？",
+    "relevant_sources": [
+      "R042"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-009",
+    "query": "TCP：对方断开了为何本地套接字留下很多？",
+    "relevant_sources": [
+      "R126"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-010",
+    "query": "MySQL：大量睡眠会话会阻止建立新连接吗？",
+    "relevant_sources": [
+      "R034"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-011",
+    "query": "MySQL 出现并发更新同两行有一方被回滚，另有MySQL提示 ERROR 1205，分别查什么？",
+    "relevant_sources": [
+      "R021",
+      "R022"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-012",
+    "query": "如何给家里的绿植换盆？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-013",
+    "query": "Kafka：第一跳能连为什么拿到节点列表后超时？",
+    "relevant_sources": [
+      "R149"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-014",
+    "query": "DNS 出现迁移后仍访问旧地址，另有DNS提示 ndots search，分别查什么？",
+    "relevant_sources": [
+      "R119",
+      "R120"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-015",
+    "query": "上次连接泄漏事故的责任人是谁？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-016",
+    "query": "最近一次集群证书是谁签发的？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-017",
+    "query": "TCP 出现发送方暂停传输，另有TCP提示 PMTU，分别查什么？",
+    "relevant_sources": [
+      "R127",
+      "R123"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-018",
+    "query": "How should I investigate bad gateway connection refused in Nginx?",
+    "relevant_sources": [
+      "R095"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-019",
+    "query": "告警片段「duplicate key violates unique constraint」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R047"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-020",
+    "query": "我想用Java写一个贪吃蛇游戏，游戏规则如何设计？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-021",
+    "query": "哪一款笔记本适合学习云计算？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-022",
+    "query": "DNS：切换地址后部分机器还去老机房？",
+    "relevant_sources": [
+      "R119"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-023",
+    "query": "DNS：一次访问为什么发了好多次域名查询？",
+    "relevant_sources": [
+      "R120"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-024",
+    "query": "Kafka 出现历史记录早于预期消失，另有Kafka提示 max.poll.interval.ms，分别查什么？",
+    "relevant_sources": [
+      "R151",
+      "R143"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-025",
+    "query": "去年大数据平台一共采购了多少硬盘？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-026",
+    "query": "PostgreSQL 出现索引存在但查询不用，另有PostgreSQL提示 type vector does not exist，分别查什么？",
+    "relevant_sources": [
+      "R049",
+      "R046"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-027",
+    "query": "Docker：同一宿主为何按容器名访问失败？",
+    "relevant_sources": [
+      "R073"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-028",
+    "query": "如何计算这台服务器的折旧残值？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-029",
+    "query": "PostgreSQL：客户端啥都没做怎么还占着快照？",
+    "relevant_sources": [
+      "R040"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-030",
+    "query": "How should I investigate sort exceeded work memory in PostgreSQL?",
+    "relevant_sources": [
+      "R042"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-031",
+    "query": "如何给一台物理服务器安装滑轨？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-032",
+    "query": "列出木星的卫星名称。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-033",
+    "query": "How should I investigate filesystem remounted ro in Linux?",
+    "relevant_sources": [
+      "R012"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-034",
+    "query": "这次重启前的原始线程转储文件在哪里？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-035",
+    "query": "Docker 出现构建层写入失败，另有Docker提示 Healthcheck exit code，分别查什么？",
+    "relevant_sources": [
+      "R076",
+      "R075"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-036",
+    "query": "Docker 出现镜像内置配置在启动后消失，另有Docker提示 depends_on condition，分别查什么？",
+    "relevant_sources": [
+      "R067",
+      "R077"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-037",
+    "query": "DNS 出现解析短名称产生大量请求，另有Linux提示 Too many open files，分别查什么？",
+    "relevant_sources": [
+      "R120",
+      "R003"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-038",
+    "query": "JVM：大数组分配为何拖慢整个应用？",
+    "relevant_sources": [
+      "R109"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-039",
+    "query": "Docker 出现进程运行但健康检查命令失败，另有Docker提示 bind mount destination，分别查什么？",
+    "relevant_sources": [
+      "R075",
+      "R067"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-040",
+    "query": "Nginx：网关连后端直接被拒该从哪里查？",
+    "relevant_sources": [
+      "R095"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-041",
+    "query": "告警片段「request header or cookie too large」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R098"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-042",
+    "query": "PostgreSQL 出现向量类型无法识别，另有PostgreSQL提示 n_dead_tup，分别查什么？",
+    "relevant_sources": [
+      "R046",
+      "R037"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-043",
+    "query": "告警片段「hot key miss」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R052"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-044",
+    "query": "告警片段「PMTU」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R123"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-045",
+    "query": "How should I investigate native thread creation failed in JVM?",
+    "relevant_sources": [
+      "R107"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-046",
+    "query": "Hadoop 出现读取文件特定位置失败，另有Hadoop提示 DSQuotaExceededException，分别查什么？",
+    "relevant_sources": [
+      "R161",
+      "R156"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-047",
+    "query": "Kubernetes 出现命名空间拒绝新副本，另有Kubernetes提示 node affinity mismatch，分别查什么？",
+    "relevant_sources": [
+      "R093",
+      "R082"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-048",
+    "query": "Docker：手工重试正常首次启动必失败？",
+    "relevant_sources": [
+      "R077"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-049",
+    "query": "Redis：还能读但所有更新都失败？",
+    "relevant_sources": [
+      "R055"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-050",
+    "query": "Kubernetes：节点有空间却说项目额度耗尽？",
+    "relevant_sources": [
+      "R093"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-051",
+    "query": "Spark：窗口结束后为什么状态还留着？",
+    "relevant_sources": [
+      "R170"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-052",
+    "query": "JVM：吞吐量随线程增加反而下降？",
+    "relevant_sources": [
+      "R117"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-053",
+    "query": "怎么设计移动端的缓存设置页面原型？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-054",
+    "query": "Docker：业务数据很少为何容器目录特别大？",
+    "relevant_sources": [
+      "R072"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-055",
+    "query": "告警片段「up equals zero」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R182"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-056",
+    "query": "Linux：服务没留下异常栈就被系统杀掉？",
+    "relevant_sources": [
+      "R004"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-057",
+    "query": "PostgreSQL：建索引任务中断后怎么检查有效性？",
+    "relevant_sources": [
+      "R049"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-058",
+    "query": "How should I investigate session left inside a transaction in PostgreSQL?",
+    "relevant_sources": [
+      "R040"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-059",
+    "query": "这个服务的实际域名注册人叫什么？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-060",
+    "query": "Spark：阶段重试总说取不到上游输出？",
+    "relevant_sources": [
+      "R165"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-061",
+    "query": "PostgreSQL 出现删除多行后关系文件依旧很大，另有PostgreSQL提示 pg_stat_archiver，分别查什么？",
+    "relevant_sources": [
+      "R037",
+      "R048"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-062",
+    "query": "TCP 出现对端关闭后本地连接不释放，另有TCP提示 ZeroWindow，分别查什么？",
+    "relevant_sources": [
+      "R126",
+      "R127"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-063",
+    "query": "TCP：能握手但传大文件就卡住？",
+    "relevant_sources": [
+      "R123"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-064",
+    "query": "How should I investigate image pull backoff in Kubernetes?",
+    "relevant_sources": [
+      "R078"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-065",
+    "query": "How should I investigate maxclients exhausted in Redis?",
+    "relevant_sources": [
+      "R061"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-066",
+    "query": "JVM：堆没满却无法新建工作线程？",
+    "relevant_sources": [
+      "R107"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-067",
+    "query": "Linux 出现业务进程无预警退出，另有Linux提示 Read-only file system，分别查什么？",
+    "relevant_sources": [
+      "R004",
+      "R012"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-068",
+    "query": "Kubernetes：同一命名空间能通跨空间不通？",
+    "relevant_sources": [
+      "R091"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-069",
+    "query": "PostgreSQL：恢复备份后第一条新增就说主键重复？",
+    "relevant_sources": [
+      "R047"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-070",
+    "query": "How should I investigate offline partition leader in Kafka?",
+    "relevant_sources": [
+      "R145"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-071",
+    "query": "Nginx：清除浏览器状态后才能访问？",
+    "relevant_sources": [
+      "R098"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-072",
+    "query": "How should I investigate lock wait timeout exceeded in MySQL?",
+    "relevant_sources": [
+      "R022"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-073",
+    "query": "How should I investigate unreachable advertised broker in Kafka?",
+    "relevant_sources": [
+      "R149"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-074",
+    "query": "Kafka：主题存在却找不到负责的节点？",
+    "relevant_sources": [
+      "R145"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-075",
+    "query": "How should I investigate incorrect upstream path in Nginx?",
+    "relevant_sources": [
+      "R099"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-076",
+    "query": "Nginx：小附件正常大附件到不了应用？",
+    "relevant_sources": [
+      "R097"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-077",
+    "query": "How should I investigate failed archive count rising in PostgreSQL?",
+    "relevant_sources": [
+      "R048"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-078",
+    "query": "请为校园技术节拟一份主持人开场词。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-079",
+    "query": "Redis：只一个商品过期怎么把数据库打满？",
+    "relevant_sources": [
+      "R052"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-080",
+    "query": "Hadoop：集群有空间为什么项目目录写不进？",
+    "relevant_sources": [
+      "R156"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-081",
+    "query": "昨天午夜是哪个人修改了代理配置？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-082",
+    "query": "Kubernetes：新副本一直卡在下载阶段？",
+    "relevant_sources": [
+      "R078"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-083",
+    "query": "Kubernetes：改配置后环境变量怎么没变？",
+    "relevant_sources": [
+      "R086"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-084",
+    "query": "How should I investigate ready backlog in RabbitMQ?",
+    "relevant_sources": [
+      "R133"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-085",
+    "query": "JVM：异常堆栈为什么一屏都是同一方法？",
+    "relevant_sources": [
+      "R106"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-086",
+    "query": "RabbitMQ：怎样知道消息为何进入死信？",
+    "relevant_sources": [
+      "R134"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-087",
+    "query": "如何估算机房消防通道的宽度？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-088",
+    "query": "PostgreSQL：删掉一半行磁盘没变小怎么办？",
+    "relevant_sources": [
+      "R037"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-089",
+    "query": "Kafka 出现消费者组不断重新分配，另有Kafka提示 commit failed，分别查什么？",
+    "relevant_sources": [
+      "R143",
+      "R150"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-090",
+    "query": "Kafka：设置七天为什么两天前就读不到？",
+    "relevant_sources": [
+      "R151"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-091",
+    "query": "How should I investigate published updates need row identity in PostgreSQL?",
+    "relevant_sources": [
+      "R051"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-092",
+    "query": "Docker 出现同机两个容器互相无法解析，另有Docker提示 overlay2 no space，分别查什么？",
+    "relevant_sources": [
+      "R073",
+      "R076"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-093",
+    "query": "Nginx 出现大文件上传返回413，另有Nginx提示 connect failed 111，分别查什么？",
+    "relevant_sources": [
+      "R097",
+      "R095"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-094",
+    "query": "PostgreSQL：为什么发布表只能插入不能更新？",
+    "relevant_sources": [
+      "R051"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-095",
+    "query": "告警片段「ps STAT D」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R006"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-096",
+    "query": "怎样使用电子表格制作设备采购甘特图？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-097",
+    "query": "Linux：原先可写的目录现在连管理员都写不了？",
+    "relevant_sources": [
+      "R012"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-098",
+    "query": "告警片段「total_fields.limit」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R178"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-099",
+    "query": "翻译一句法语问候语。",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-100",
+    "query": "本次退款接口失败的订单编号清单有哪些？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-101",
+    "query": "How should I investigate node selector excludes all nodes in Kubernetes?",
+    "relevant_sources": [
+      "R082"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-102",
+    "query": "RabbitMQ：消息发给消费者了为什么还占着队列？",
+    "relevant_sources": [
+      "R132"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-103",
+    "query": "Prometheus：服务还活着监控面板却显示掉线？",
+    "relevant_sources": [
+      "R182"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-104",
+    "query": "How should I investigate replayed after offset commit failure in Kafka?",
+    "relevant_sources": [
+      "R150"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-105",
+    "query": "告警片段「MISCONF」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R055"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-106",
+    "query": "昨天的监控曲线中最高内存使用量是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-107",
+    "query": "告警片段「DSQuotaExceededException」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R156"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-108",
+    "query": "PostgreSQL：为何优化器认为只会返回一条记录？",
+    "relevant_sources": [
+      "R041"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-109",
+    "query": "Redis：网络可达却说客户太多？",
+    "relevant_sources": [
+      "R061"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-110",
+    "query": "怎么把年度监控报表装订成册？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-111",
+    "query": "PostgreSQL：订阅端在线却不消费消息？",
+    "relevant_sources": [
+      "R050"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-112",
+    "query": "List every production node that is offline right now.",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-113",
+    "query": "告警片段「fielddata disabled」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R181"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-114",
+    "query": "RabbitMQ：消费者还能读为何发布端卡住？",
+    "relevant_sources": [
+      "R136"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-115",
+    "query": "本季度采购了几台打印机？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-116",
+    "query": "How should I investigate slow safepoint synchronization in JVM?",
+    "relevant_sources": [
+      "R112"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-117",
+    "query": "Docker：镜像精简后为什么一直不健康？",
+    "relevant_sources": [
+      "R075"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-118",
+    "query": "今年值班组一共收到几次夜间电话？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-119",
+    "query": "告警片段「numRowsTotal」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R170"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-120",
+    "query": "Kafka：为什么进程重启后旧订单又来一次？",
+    "relevant_sources": [
+      "R150"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-121",
+    "query": "Spark 出现单个任务输入远高于中位数，另有Spark提示 numRowsTotal，分别查什么？",
+    "relevant_sources": [
+      "R162",
+      "R170"
+    ],
+    "kind": "multi"
+  },
+  {
+    "id": "blind-122",
+    "query": "MySQL：两个不同主键为何还会互相等待？",
+    "relevant_sources": [
+      "R035"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-123",
+    "query": "JVM：每发布一次类数量只增不减？",
+    "relevant_sources": [
+      "R104"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-124",
+    "query": "上个月集群因为网络故障损失了多少收入？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-125",
+    "query": "Hadoop：只有文件的一段读不了怎么办？",
+    "relevant_sources": [
+      "R161"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-126",
+    "query": "RabbitMQ：未投递消息不断增多如何定位？",
+    "relevant_sources": [
+      "R133"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-127",
+    "query": "哪款相机适合拍星空？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-128",
+    "query": "MySQL：两笔交易互相抢记录谁会被撤销？",
+    "relevant_sources": [
+      "R021"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-129",
+    "query": "值班工程师可以申请几天调休？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-130",
+    "query": "How should I investigate stale column statistics in PostgreSQL?",
+    "relevant_sources": [
+      "R041"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-131",
+    "query": "How should I investigate namespace traffic denied in Kubernetes?",
+    "relevant_sources": [
+      "R091"
+    ],
+    "kind": "english"
+  },
+  {
+    "id": "blind-132",
+    "query": "JVM：没有明显GC却出现全局停顿？",
+    "relevant_sources": [
+      "R112"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-133",
+    "query": "如何在图形设计软件里画一个网络拓扑图标？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-134",
+    "query": "Docker：增加目录映射后原来的文件去哪了？",
+    "relevant_sources": [
+      "R067"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-135",
+    "query": "Elasticsearch：统计维度一多就报预计内存太大？",
+    "relevant_sources": [
+      "R176"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-136",
+    "query": "本月部门聚餐预算是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-137",
+    "query": "JVM：老年代为什么收完马上又满了？",
+    "relevant_sources": [
+      "R108"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-138",
+    "query": "Elasticsearch：每个用户一个字段导致无法新增文档？",
+    "relevant_sources": [
+      "R178"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-139",
+    "query": "告警片段「BLOCKED monitor」，下一步先看哪项证据？",
+    "relevant_sources": [
+      "R117"
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "blind-140",
+    "query": "MySQL：一条更新等了近一分钟才失败？",
+    "relevant_sources": [
+      "R022"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-141",
+    "query": "Kubernetes：改节点标签后新副本无法落地？",
+    "relevant_sources": [
+      "R082"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-142",
+    "query": "Linux：不同主机日志差了几十秒怎么校准？",
+    "relevant_sources": [
+      "R008"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-143",
+    "query": "TCP：没有丢包发送却一直停住？",
+    "relevant_sources": [
+      "R127"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-144",
+    "query": "PostgreSQL：明明装过pgvector还是建不了向量列？",
+    "relevant_sources": [
+      "R046"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-145",
+    "query": "Linux：运行几天后打开文件总报错？",
+    "relevant_sources": [
+      "R003"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-146",
+    "query": "Spark：同一阶段只剩一个任务跑很久？",
+    "relevant_sources": [
+      "R162"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-147",
+    "query": "当前系统的业务服务等级协议规定月度赔偿比例是多少？",
+    "relevant_sources": [],
+    "kind": "negative"
+  },
+  {
+    "id": "blind-148",
+    "query": "PostgreSQL：为什么备份链条停在同一个日志段？",
+    "relevant_sources": [
+      "R048"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-149",
+    "query": "Elasticsearch：全文字段为什么不能直接按值统计？",
+    "relevant_sources": [
+      "R181"
+    ],
+    "kind": "symptom"
+  },
+  {
+    "id": "blind-150",
+    "query": "Linux：load飙升但处理器闲得很？",
+    "relevant_sources": [
+      "R006"
+    ],
+    "kind": "symptom"
+  }
+]
